@@ -332,7 +332,7 @@ wheels = [
 
 [[package]]
 name = "mreg-api"
-version = "0.9.0"
+version = "0.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "diskcache" },
@@ -342,9 +342,9 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/19/aa/28e18fd60f32497a8c9da9c8b0787623b0ad971e71f560c118a45e70079a/mreg_api-0.9.0.tar.gz", hash = "sha256:5f35679629fb1f7d7df54313a3b81c3af8577b3d2226de69c39d10d3e618a713", size = 256889, upload-time = "2026-10-30T11:24:34.487Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/f3/8fa28f7647c23fd7e88572ad9e86bd7c0928d6d165d2827a79fc551fb93b/mreg_api-0.9.1.tar.gz", hash = "sha256:62506a0f9e6c61ca8ef4660c99a3b160e818736c17a6dc5720ee38770e9e55f2", size = 257303, upload-time = "2026-12-07T13:04:51.905Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e9/47/441a66d78c3ab00481c84db0351befb9d81f1263cf118f7c4d9c5cb2b0f1/mreg_api-0.9.0-py3-none-any.whl", hash = "sha256:9c3c1a383375c463310839186972e0fc9124d91c85965c72e480f7ba6bfaedd6", size = 102070, upload-time = "2026-10-30T11:24:32.992Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/da/9e0c103899ed00ca33cba609718435b78e41bc41cefd49f1303dd71c2359/mreg_api-0.9.1-py3-none-any.whl", hash = "sha256:a570503928638a74944689b8205c99085f7a24ba1a1661df6204d3917425d004", size = 102100, upload-time = "2026-12-07T13:04:50.729Z" },
 ]
 
 [[package]]
@@ -390,7 +390,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "mreg-api", specifier = ">=0.9.0,<0.10.0" },
+    { name = "mreg-api", specifier = ">=0.9.1,<0.10.0" },
     { name = "platformdirs", specifier = ">=4.3.0" },
     { name = "prompt-toolkit", specifier = ">=3.0.0" },
     { name = "pydantic", extras = ["email"], specifier = ">=2.14.2" },

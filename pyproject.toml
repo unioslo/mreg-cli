@@ -49,7 +49,7 @@ dependencies = [
     "platformdirs>=4.3.0",
     "pydantic-settings>=2.16.2",
     "rich>=13.9.4",
-    "mreg-api>=0.9.0,<0.10.0",   # prevent breaking changes in pre-1.0.0 minor versions
+    "mreg-api>=0.9.1,<0.10.0",   # prevent breaking changes in pre-1.0.0 minor versions
 ]
 dynamic = ["version"]
 
