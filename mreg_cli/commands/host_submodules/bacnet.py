@@ -25,7 +25,6 @@ from mreg_cli.exceptions import (
 from mreg_cli.output import output_bacnetids
 from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
-from mreg_cli.utilities.shared import string_to_int
 
 
 @command_registry.register_command(
@@ -53,11 +52,11 @@ def bacnetid_add(args: argparse.Namespace) -> None:
 
     client = get_client()
     host = client.resolve_host(name)
-    host_bacnet = client.bacnetid.get_by_host(host)
+    host_bacnet = client.bacnetid.get_by_host(host, required=False)
     if host_bacnet is not None:
         raise EntityAlreadyExists(f"{host.name} already has BACnet ID {host_bacnet.id}.")
 
-    existing = client.bacnetid.first(id=id_)
+    existing = client.bacnetid.first(id=id_, required=False)
     if existing:
         raise EntityOwnershipMismatch(
             f"BACnet ID {existing.id} is already in use by {existing.hostname}."
@@ -87,7 +86,7 @@ def bacnetid_remove(args: argparse.Namespace) -> None:
 
     client = get_client()
     host = client.resolve_host(name)
-    host_bacnet = client.bacnetid.get_by_host(host)
+    host_bacnet = client.bacnetid.get_by_host(host, required=False)
     if host_bacnet is None:
         raise EntityNotFound(f"{host.name} does not have a BACnet ID assigned.")
 
@@ -123,8 +122,8 @@ def bacnetid_list(args: argparse.Namespace) -> None:
     """
     client = get_client()
 
-    min_id = string_to_int(args.min, "Minimum ID")
-    max_id = string_to_int(args.max, "Maximum ID")
+    min_id: int = args.min
+    max_id: int = args.max
 
     if min_id < 0:
         raise InputFailure("Minimum ID value cannot be less than 0.")

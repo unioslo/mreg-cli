@@ -149,7 +149,7 @@ class Command(Completer):
                 args["type"] = f.type
             if f.nargs:
                 args["nargs"] = f.nargs
-            if f.default:
+            if f.default is not None:
                 args["default"] = f.default
             if f.choices:
                 args["choices"] = f.choices
