@@ -25,7 +25,7 @@ class CommandRegistry:
     """A registry of commands that can be registered with the CLI.
 
     This class is used to register commands with the CLI. It provides a
-    decorator, :py:meth:`register_command`, which can be used to register a
+    decorator, `register_command`, which can be used to register a
     command with the CLI.
     """
 

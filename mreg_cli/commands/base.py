@@ -49,7 +49,7 @@ class BaseCommand:
     def _register(self, registry: CommandRegistry, scope: Any) -> None:
         """Recursively register a registry's commands and groups under `scope`.
 
-        Aliases are deferred to :py:meth:`_register_aliases` so they may point
+        Aliases are deferred to `_register_aliases` so they may point
         anywhere in the command tree, regardless of registration order.
         """
         for command in registry.get_commands():
@@ -69,7 +69,7 @@ class BaseCommand:
             self._register(sub_registry, group_scope)
 
     def _register_aliases(self) -> None:
-        """Register hidden aliases collected by :py:meth:`_register`.
+        """Register hidden aliases collected by `_register`.
 
         An alias is the full command path, e.g.
         `network policy_attribute_list`. Missing path segments, including
