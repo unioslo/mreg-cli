@@ -2,18 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
-from mreg_cli.exceptions import InputFailure
-
-
-def string_to_int(value: Any, error_tag: str) -> int:
-    """Convert a string to an integer."""
-    try:
-        return int(value)
-    except ValueError as e:
-        raise InputFailure(f"{error_tag}: Not a valid integer: {value!r}") from e
-
 
 def convert_wildcard_to_regex(
     param: str, arg: str, autoWildcards: bool = False

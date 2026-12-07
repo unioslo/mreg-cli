@@ -40,7 +40,7 @@ from mreg_cli.output import (
 from mreg_cli.output.network import output_network_policy_attribute
 from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag, QueryParams
-from mreg_cli.utilities.shared import convert_wildcard_to_regex, string_to_int
+from mreg_cli.utilities.shared import convert_wildcard_to_regex
 from mreg_cli.utilities.validators import is_valid_category_tag, is_valid_location_tag
 
 command_registry = CommandRegistry()
@@ -82,7 +82,7 @@ class NetworkCreateKwargs(TypedDict, total=False):
             required=True,
             metavar="DESCRIPTION",
         ),
-        Flag("-vlan", description="VLAN.", default=None, metavar="VLAN"),
+        Flag("-vlan", description="VLAN.", flag_type=int, default=None, metavar="VLAN"),
         Flag("-category", description="Category.", default=None, metavar="Category"),
         Flag("-location", description="Location.", default=None, metavar="LOCATION"),
         Flag("-frozen", description="Set frozen network.", action="store_true"),
@@ -97,16 +97,11 @@ def create(args: argparse.Namespace) -> None:
     client = get_client()
     network: str = args.network
     desc: str = args.desc
-    vlan_arg: str | None = args.vlan
+    vlan: int | None = args.vlan
     category: str | None = args.category
     location: str | None = args.location
     frozen: bool = args.frozen
     policy: str | None = args.policy
-
-    if vlan_arg:
-        vlan = string_to_int(vlan_arg, "VLAN")
-    else:
-        vlan = None
 
     if category and not is_valid_category_tag(category):
         raise InputFailure(f"Not a valid category tag: {category!r}")
