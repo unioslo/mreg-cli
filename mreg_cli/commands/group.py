@@ -15,6 +15,13 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 command_registry = CommandRegistry()
+member = command_registry.group("member", "Manage group members.", "Manage group members")
+host = command_registry.group("host", "Manage hosts in a group.", "Manage group hosts")
+group_group = command_registry.group("group", "Manage nested groups.", "Manage nested groups")
+owner = command_registry.group("owner", "Manage group owners.", "Manage group owners")
+description = command_registry.group(
+    "description", "Manage group description.", "Manage group description"
+)
 
 
 class GroupCommands(BaseCommand):
@@ -116,8 +123,9 @@ def rename(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Renamed group {oldname!r} to {newname!r}")
 
 
-@command_registry.register_command(
+@member.register_command(
     prog="list",
+    aliases=["group list"],
     description="List group members",
     short_desc="List group members",
     flags=[
@@ -158,8 +166,9 @@ def group_delete(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Deleted group {args.name!r}")
 
 
-@command_registry.register_command(
-    prog="group_add",
+@group_group.register_command(
+    prog="add",
+    aliases=["group group_add"],
     description="Add source group(s) to destination group",
     short_desc="Add group(s) to group",
     flags=[
@@ -181,8 +190,9 @@ def group_add(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Added group {src.name!r} to {destgroup.name!r}")
 
 
-@command_registry.register_command(
-    prog="group_remove",
+@group_group.register_command(
+    prog="remove",
+    aliases=["group group_remove"],
     description="Remove source group(s) from destination group",
     short_desc="Remove group(s) from group",
     flags=[
@@ -207,8 +217,9 @@ def group_remove(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Removed group {name!r} from {ownergroup.name!r}")
 
 
-@command_registry.register_command(
-    prog="host_add",
+@host.register_command(
+    prog="add",
+    aliases=["group host_add"],
     description="Add host(s) to group",
     short_desc="Add host(s) to group",
     flags=[
@@ -231,8 +242,9 @@ def host_add(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Added host {fqname!r} to {args.group!r}")
 
 
-@command_registry.register_command(
-    prog="host_remove",
+@host.register_command(
+    prog="remove",
+    aliases=["group host_remove"],
     description="Remove host(s) from group",
     short_desc="Remove host(s) from group",
     flags=[
@@ -261,8 +273,9 @@ def host_remove(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Removed host {name!r} from {args.group!r}")
 
 
-@command_registry.register_command(
-    prog="host_list",
+@host.register_command(
+    prog="list",
+    aliases=["group host_list"],
     description="List host's group memberships",
     short_desc="List host's group memberships",
     flags=[
@@ -286,8 +299,9 @@ def host_list(args: argparse.Namespace) -> None:
     output_hostgroups(hostgroups, multiline=True)
 
 
-@command_registry.register_command(
-    prog="owner_add",
+@owner.register_command(
+    prog="add",
+    aliases=["group owner_add"],
     description="Add owner(s) to group",
     short_desc="Add owner(s) to group",
     flags=[
@@ -308,8 +322,9 @@ def owner_add(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Added owner {name!r} to {args.group!r}")
 
 
-@command_registry.register_command(
-    prog="owner_remove",
+@owner.register_command(
+    prog="remove",
+    aliases=["group owner_remove"],
     description="Remove owner(s) from group",
     short_desc="Remove owner(s) from group",
     flags=[
@@ -334,8 +349,9 @@ def owner_remove(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Removed owner {name!r} from {args.group!r}")
 
 
-@command_registry.register_command(
-    prog="set_description",
+@description.register_command(
+    prog="set",
+    aliases=["group set_description"],
     description="Set description for group",
     short_desc="Set description for group",
     flags=[

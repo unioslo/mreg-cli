@@ -1,16 +1,16 @@
 """A/AAAA-related subcommands for the host command.
 
 Commands implemented:
-    - a_add
-    - a_change
-    - a_move
-    - a_remove
-    - a_show
-    - aaaa_add
-    - aaaa_change
-    - aaaa_move
-    - aaaa_remove
-    - aaaa_show
+    - a add
+    - a change
+    - a move
+    - a remove
+    - a show
+    - aaaa add
+    - aaaa change
+    - aaaa move
+    - aaaa remove
+    - aaaa show
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from mreg_api.models import Host, Network, NetworkOrIP
 from mreg_api.models.fields import MacAddress
 
 from mreg_cli.client import get_client
-from mreg_cli.commands.host import registry as command_registry
+from mreg_cli.commands.host import a, aaaa
 from mreg_cli.exceptions import (
     EntityAlreadyExists,
     EntityNotFound,
@@ -278,8 +278,9 @@ def _ip_add(
     return updated_host
 
 
-@command_registry.register_command(
-    prog="a_add",
+@a.register_command(
+    prog="add",
+    aliases=["host a_add"],
     description="Add an A record to host. If NAME is an alias the cname host is used.",
     short_desc="Add A record.",
     flags=[
@@ -310,8 +311,9 @@ def a_add(args: argparse.Namespace) -> None:
     _ip_add(name, ip, macaddress, force, 4)
 
 
-@command_registry.register_command(
-    prog="a_change",
+@a.register_command(
+    prog="change",
+    aliases=["host a_change"],
     description=(
         "Change an A record for the target host. If NAME is an alias the cname host is used."
     ),
@@ -356,8 +358,9 @@ def a_change(args: argparse.Namespace) -> None:
     _ip_change(name, old, new, force, 4)
 
 
-@command_registry.register_command(
-    prog="a_move",
+@a.register_command(
+    prog="move",
+    aliases=["host a_move"],
     description="Move A record from a host to another host",
     short_desc="Move A record",
     flags=[
@@ -388,8 +391,9 @@ def a_move(args: argparse.Namespace) -> None:
     _ip_move(ip, fromhost, tohost, 4)
 
 
-@command_registry.register_command(
-    prog="a_remove",
+@a.register_command(
+    prog="remove",
+    aliases=["host a_remove"],
     description="Remove an A record from the target host.",
     short_desc="Remove A record.",
     flags=[
@@ -412,8 +416,9 @@ def a_remove(args: argparse.Namespace) -> None:
     _ip_remove(name, ip, 4, force)
 
 
-@command_registry.register_command(
-    prog="a_show",
+@a.register_command(
+    prog="show",
+    aliases=["host a_show"],
     description="Show hosts ipaddresses. If NAME is an alias the cname host is used.",
     short_desc="Show ipaddresses.",
     flags=[
@@ -431,8 +436,9 @@ def a_show(args: argparse.Namespace) -> None:
     output_host_ipaddresses(host, only=4)
 
 
-@command_registry.register_command(
-    prog="aaaa_add",
+@aaaa.register_command(
+    prog="add",
+    aliases=["host aaaa_add"],
     description="Add an AAAA record to host. If NAME is an alias the cname host is used.",
     short_desc="Add AAAA record.",
     flags=[
@@ -459,8 +465,9 @@ def aaaa_add(args: argparse.Namespace) -> None:
     _ip_add(name, ip, macaddress, force, 6)
 
 
-@command_registry.register_command(
-    prog="aaaa_change",
+@aaaa.register_command(
+    prog="change",
+    aliases=["host aaaa_change"],
     description="Change AAAA record. If NAME is an alias the cname host is used.",
     short_desc="Change AAAA record.",
     flags=[
@@ -500,8 +507,9 @@ def aaaa_change(args: argparse.Namespace) -> None:
     _ip_change(name, old, new, force, 6)
 
 
-@command_registry.register_command(
-    prog="aaaa_move",
+@aaaa.register_command(
+    prog="move",
+    aliases=["host aaaa_move"],
     description="Move AAAA record from a host to another host",
     short_desc="Move AAAA record",
     flags=[
@@ -532,8 +540,9 @@ def aaaa_move(args: argparse.Namespace) -> None:
     _ip_move(ip, fromhost, tohost, 6)
 
 
-@command_registry.register_command(
-    prog="aaaa_remove",
+@aaaa.register_command(
+    prog="remove",
+    aliases=["host aaaa_remove"],
     description="Remove AAAA record from host. If NAME is an alias the cname host is used.",
     short_desc="Remove AAAA record.",
     flags=[
@@ -556,8 +565,9 @@ def aaaa_remove(args: argparse.Namespace) -> None:
     _ip_remove(name, ip, 6, force)
 
 
-@command_registry.register_command(
-    prog="aaaa_show",
+@aaaa.register_command(
+    prog="show",
+    aliases=["host aaaa_show"],
     description="Show hosts AAAA records. If NAME is an alias the cname host is used.",
     short_desc="Show AAAA records.",
     flags=[

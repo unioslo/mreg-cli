@@ -22,6 +22,7 @@ from mreg_cli.types import Flag
 from mreg_cli.utilities.api import disable_cache
 
 command_registry = CommandRegistry()
+history = command_registry.group("history", "Manage command history.", "Manage command history")
 
 
 class HelpCommands(BaseCommand):
@@ -93,8 +94,9 @@ def configuration_help(_: argparse.Namespace) -> None:
     MregCliConfig().print_config_table()
 
 
-@command_registry.register_command(
-    prog="clear_history",
+@history.register_command(
+    prog="clear",
+    aliases=["help clear_history"],
     description="Clear command history",
 )
 def clear_history(_: argparse.Namespace) -> None:

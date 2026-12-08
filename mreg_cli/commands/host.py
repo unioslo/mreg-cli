@@ -17,6 +17,21 @@ from mreg_cli.commands.registry import CommandRegistry
 from mreg_cli.exceptions import InternalError
 
 registry = CommandRegistry()
+a = registry.group("a", "Manage A records.", "Manage A records")
+aaaa = registry.group("aaaa", "Manage AAAA records.", "Manage AAAA records")
+cname = registry.group("cname", "Manage CNAME records.", "Manage CNAME records")
+hinfo = registry.group("hinfo", "Manage HINFO records.", "Manage HINFO records")
+loc = registry.group("loc", "Manage LOC records.", "Manage LOC records")
+mx = registry.group("mx", "Manage MX records.", "Manage MX records")
+naptr = registry.group("naptr", "Manage NAPTR records.", "Manage NAPTR records")
+ptr = registry.group("ptr", "Manage PTR records.", "Manage PTR records")
+srv = registry.group("srv", "Manage SRV records.", "Manage SRV records")
+sshfp = registry.group("sshfp", "Manage SSHFP records.", "Manage SSHFP records")
+ttl = registry.group("ttl", "Manage TTL.", "Manage TTL")
+txt = registry.group("txt", "Manage TXT records.", "Manage TXT records")
+bacnetid = registry.group("bacnetid", "Manage BACnet IDs.", "Manage BACnet IDs")
+contact = registry.group("contact", "Manage host contacts.", "Manage contacts")
+comment = registry.group("comment", "Manage host comments.", "Manage host comments")
 
 
 class HostCommands(BaseCommand):

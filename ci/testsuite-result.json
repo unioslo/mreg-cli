@@ -263,10 +263,10 @@
     "time": null
   },
   {
-    "command": "zone set_ns example.org ns2.example.org -force",
+    "command": "zone ns set example.org ns2.example.org -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone set_ns example.org ns2.example.org -force",
+    "command_issued": "zone ns set example.org ns2.example.org -force",
     "ok": [
       "Updated nameservers for example.org"
     ],
@@ -288,10 +288,10 @@
     "time": null
   },
   {
-    "command": "zone set_soa example.org -email hostperson@example.org -serialno 12345 -refresh 360 -retry 1800 -expire 2400 -soa-ttl 1800",
+    "command": "zone soa set example.org -email hostperson@example.org -serialno 12345 -refresh 360 -retry 1800 -expire 2400 -soa-ttl 1800",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone set_soa example.org -email hostperson@example.org -serialno 12345 -refresh 360 -retry 1800 -expire 2400 -soa-ttl 1800",
+    "command_issued": "zone soa set example.org -email hostperson@example.org -serialno 12345 -refresh 360 -retry 1800 -expire 2400 -soa-ttl 1800",
     "ok": [
       "Updated SOA for example.org"
     ],
@@ -344,10 +344,10 @@
     "time": null
   },
   {
-    "command": "zone set_default_ttl example.org 60",
+    "command": "zone default_ttl set example.org 60",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone set_default_ttl example.org 60    # should fail, must be >= 300",
+    "command_issued": "zone default_ttl set example.org 60    # should fail, must be >= 300",
     "ok": [],
     "warning": [],
     "error": [
@@ -405,10 +405,10 @@
     "time": null
   },
   {
-    "command": "zone set_default_ttl example.org 300",
+    "command": "zone default_ttl set example.org 300",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone set_default_ttl example.org 300",
+    "command_issued": "zone default_ttl set example.org 300",
     "ok": [
       "Set default TTL for example.org"
     ],
@@ -481,10 +481,10 @@
     "time": null
   },
   {
-    "command": "network list_used_addresses 10.0.2.0/28",
+    "command": "network address used 10.0.2.0/28",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_used_addresses 10.0.2.0/28",
+    "command_issued": "network address used 10.0.2.0/28",
     "ok": [],
     "warning": [],
     "error": [],
@@ -532,10 +532,10 @@
     "time": null
   },
   {
-    "command": "network list_unused_addresses 10.0.2.0/28",
+    "command": "network address unused 10.0.2.0/28",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_unused_addresses 10.0.2.0/28",
+    "command_issued": "network address unused 10.0.2.0/28",
     "ok": [],
     "warning": [],
     "error": [],
@@ -576,10 +576,10 @@
     "time": null
   },
   {
-    "command": "network set_reserved 10.0.2.0/28 8",
+    "command": "network reserved set 10.0.2.0/28 8",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_reserved 10.0.2.0/28 8",
+    "command_issued": "network reserved set 10.0.2.0/28 8",
     "ok": [
       "Updated reserved to '8' for 10.0.2.0/28"
     ],
@@ -787,10 +787,10 @@
     "time": null
   },
   {
-    "command": "network list_used_addresses 10.0.2.0/28",
+    "command": "network address used 10.0.2.0/28",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_used_addresses 10.0.2.0/28",
+    "command_issued": "network address used 10.0.2.0/28",
     "ok": [],
     "warning": [],
     "error": [],
@@ -842,10 +842,10 @@
     "time": null
   },
   {
-    "command": "network list_unused_addresses 10.0.2.0/28",
+    "command": "network address unused 10.0.2.0/28",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_unused_addresses 10.0.2.0/28",
+    "command_issued": "network address unused 10.0.2.0/28",
     "ok": [],
     "warning": [],
     "error": [],
@@ -874,10 +874,10 @@
     "time": null
   },
   {
-    "command": "host remove tinyhost",
+    "command": "host delete tinyhost",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host remove tinyhost",
+    "command_issued": "host delete tinyhost",
     "ok": [
       "removed tinyhost.example.org"
     ],
@@ -1049,10 +1049,10 @@
     "time": null
   },
   {
-    "command": "network list_used_addresses 2001:db8::/64",
+    "command": "network address used 2001:db8::/64",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_used_addresses 2001:db8::/64",
+    "command_issued": "network address used 2001:db8::/64",
     "ok": [],
     "warning": [],
     "error": [],
@@ -1100,10 +1100,10 @@
     "time": null
   },
   {
-    "command": "network list_unused_addresses 2001:db8::/64",
+    "command": "network address unused 2001:db8::/64",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_unused_addresses 2001:db8::/64",
+    "command_issued": "network address unused 2001:db8::/64",
     "ok": [],
     "warning": [],
     "error": [],
@@ -9314,10 +9314,10 @@
     "time": null
   },
   {
-    "command": "network set_reserved 2001:db8::/64 50",
+    "command": "network reserved set 2001:db8::/64 50",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_reserved 2001:db8::/64 50",
+    "command_issued": "network reserved set 2001:db8::/64 50",
     "ok": [
       "Updated reserved to '50' for 2001:db8::/64"
     ],
@@ -9611,10 +9611,10 @@
     "time": null
   },
   {
-    "command": "host remove tinyhost",
+    "command": "host delete tinyhost",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host remove tinyhost",
+    "command_issued": "host delete tinyhost",
     "ok": [
       "removed tinyhost.example.org"
     ],
@@ -9632,10 +9632,10 @@
     "time": null
   },
   {
-    "command": "network remove 2001:db8::/64 -f",
+    "command": "network delete 2001:db8::/64 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network remove 2001:db8::/64 -f",
+    "command_issued": "network delete 2001:db8::/64 -f",
     "ok": [
       "Removed network 2001:db8::/64"
     ],
@@ -9735,10 +9735,10 @@
     "time": null
   },
   {
-    "command": "network set_frozen 10.0.1.0/24",
+    "command": "network frozen set 10.0.1.0/24",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_frozen 10.0.1.0/24",
+    "command_issued": "network frozen set 10.0.1.0/24",
     "ok": [
       "Updated frozen to 'True' for 10.0.1.0/24"
     ],
@@ -9879,10 +9879,10 @@
     "time": null
   },
   {
-    "command": "network add_excluded_range 10.0.1.0/24 10.0.1.20 10.0.1.30",
+    "command": "network excluded_range add 10.0.1.0/24 10.0.1.20 10.0.1.30",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network add_excluded_range 10.0.1.0/24 10.0.1.20 10.0.1.30",
+    "command_issued": "network excluded_range add 10.0.1.0/24 10.0.1.20 10.0.1.30",
     "ok": [
       "Added exclude range to 10.0.1.0/24"
     ],
@@ -10182,10 +10182,10 @@
     "time": null
   },
   {
-    "command": "network list_used_addresses 10.0.1.0/24",
+    "command": "network address used 10.0.1.0/24",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network list_used_addresses 10.0.1.0/24",
+    "command_issued": "network address used 10.0.1.0/24",
     "ok": [],
     "warning": [],
     "error": [],
@@ -10245,10 +10245,10 @@
     "time": null
   },
   {
-    "command": "network set_description 10.0.1.0/24 \"Frozen but has one host\"",
+    "command": "network description set 10.0.1.0/24 \"Frozen but has one host\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_description 10.0.1.0/24 \"Frozen but has one host\"",
+    "command_issued": "network description set 10.0.1.0/24 \"Frozen but has one host\"",
     "ok": [
       "Updated description to 'Frozen but has one host' for 10.0.1.0/24"
     ],
@@ -10268,10 +10268,10 @@
     "time": null
   },
   {
-    "command": "network set_category 10.0.1.0/24 cat1",
+    "command": "network category set 10.0.1.0/24 cat1",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_category 10.0.1.0/24 cat1",
+    "command_issued": "network category set 10.0.1.0/24 cat1",
     "ok": [
       "Updated category tag to 'cat1' for 10.0.1.0/24"
     ],
@@ -10321,10 +10321,10 @@
     "time": null
   },
   {
-    "command": "network set_location 10.0.1.0/24 loc1",
+    "command": "network location set 10.0.1.0/24 loc1",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_location 10.0.1.0/24 loc1",
+    "command_issued": "network location set 10.0.1.0/24 loc1",
     "ok": [
       "Updated location tag to 'loc1' for 10.0.1.0/24"
     ],
@@ -10374,10 +10374,10 @@
     "time": null
   },
   {
-    "command": "network set_vlan 10.0.1.0/24 1234",
+    "command": "network vlan set 10.0.1.0/24 1234",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_vlan 10.0.1.0/24 1234",
+    "command_issued": "network vlan set 10.0.1.0/24 1234",
     "ok": [
       "Updated vlan to 1234 for 10.0.1.0/24"
     ],
@@ -10546,10 +10546,10 @@
     "time": null
   },
   {
-    "command": "network find -host somehost",
+    "command": "network list -host somehost",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network find -host somehost",
+    "command_issued": "network list -host somehost",
     "ok": [],
     "warning": [],
     "error": [],
@@ -10683,10 +10683,10 @@
     "time": null
   },
   {
-    "command": "host set_contact somehost \"new-support@example.org\"",
+    "command": "host contact set somehost \"new-support@example.org\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host set_contact somehost \"new-support@example.org\"",
+    "command_issued": "host contact set somehost \"new-support@example.org\"",
     "ok": [
       "Set contact of somehost.example.org to new-support@example.org"
     ],
@@ -10951,10 +10951,10 @@
     "time": null
   },
   {
-    "command": "host a_add somehost 10.0.1.0/24 -force",
+    "command": "host a add somehost 10.0.1.0/24 -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add somehost 10.0.1.0/24 -force",
+    "command_issued": "host a add somehost 10.0.1.0/24 -force",
     "ok": [
       "Added ipaddress 10.0.1.5 to somehost.example.org"
     ],
@@ -11136,10 +11136,10 @@
     "time": null
   },
   {
-    "command": "network unset_frozen 10.0.1.0/24",
+    "command": "network frozen unset 10.0.1.0/24",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network unset_frozen 10.0.1.0/24",
+    "command_issued": "network frozen unset 10.0.1.0/24",
     "ok": [
       "Updated frozen to 'False' for 10.0.1.0/24"
     ],
@@ -11318,10 +11318,10 @@
     "time": null
   },
   {
-    "command": "network remove_excluded_range 10.0.1.0/24 10.0.1.20 10.0.1.30",
+    "command": "network excluded_range remove 10.0.1.0/24 10.0.1.20 10.0.1.30",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network remove_excluded_range 10.0.1.0/24 10.0.1.20 10.0.1.30",
+    "command_issued": "network excluded_range remove 10.0.1.0/24 10.0.1.20 10.0.1.30",
     "ok": [
       "Removed exclude range from 10.0.1.0/24"
     ],
@@ -11699,10 +11699,10 @@
     "time": null
   },
   {
-    "command": "network set_frozen 2001:db8::/64",
+    "command": "network frozen set 2001:db8::/64",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_frozen 2001:db8::/64",
+    "command_issued": "network frozen set 2001:db8::/64",
     "ok": [
       "Updated frozen to 'True' for 2001:db8::/64"
     ],
@@ -11843,10 +11843,10 @@
     "time": null
   },
   {
-    "command": "network add_excluded_range 2001:db8::/64 2001:db8::20 2001:db8::30",
+    "command": "network excluded_range add 2001:db8::/64 2001:db8::20 2001:db8::30",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network add_excluded_range 2001:db8::/64 2001:db8::20 2001:db8::30",
+    "command_issued": "network excluded_range add 2001:db8::/64 2001:db8::20 2001:db8::30",
     "ok": [
       "Added exclude range to 2001:db8::/64"
     ],
@@ -12146,10 +12146,10 @@
     "time": null
   },
   {
-    "command": "network set_description 2001:db8::/64 \"Frozen but has one host\"",
+    "command": "network description set 2001:db8::/64 \"Frozen but has one host\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_description 2001:db8::/64 \"Frozen but has one host\"",
+    "command_issued": "network description set 2001:db8::/64 \"Frozen but has one host\"",
     "ok": [
       "Updated description to 'Frozen but has one host' for 2001:db8::/64"
     ],
@@ -12289,10 +12289,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add somehost 2001:db8::/64",
+    "command": "host aaaa add somehost 2001:db8::/64",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add somehost 2001:db8::/64  # should require force, because the network is frozen",
+    "command_issued": "host aaaa add somehost 2001:db8::/64  # should require force, because the network is frozen",
     "ok": [],
     "warning": [
       "Network 2001:db8::/64 is frozen, must force"
@@ -12362,10 +12362,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add somehost 2001:db8::/64 -force",
+    "command": "host aaaa add somehost 2001:db8::/64 -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add somehost 2001:db8::/64 -force",
+    "command_issued": "host aaaa add somehost 2001:db8::/64 -force",
     "ok": [
       "Added ipaddress 2001:db8::5 to somehost.example.org"
     ],
@@ -12532,10 +12532,10 @@
     "time": null
   },
   {
-    "command": "network unset_frozen 2001:db8::/64",
+    "command": "network frozen unset 2001:db8::/64",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network unset_frozen 2001:db8::/64",
+    "command_issued": "network frozen unset 2001:db8::/64",
     "ok": [
       "Updated frozen to 'False' for 2001:db8::/64"
     ],
@@ -12717,10 +12717,10 @@
     "time": null
   },
   {
-    "command": "host a_add somehost 10.0.1.0",
+    "command": "host a add somehost 10.0.1.0",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add somehost 10.0.1.0 # should require force because it is a network address",
+    "command_issued": "host a add somehost 10.0.1.0 # should require force because it is a network address",
     "ok": [],
     "warning": [
       "IP 10.0.1.0 is the network address of network 10.0.1.0/24, must force"
@@ -12797,10 +12797,10 @@
     "time": null
   },
   {
-    "command": "host a_add somehost 10.0.1.0 -force",
+    "command": "host a add somehost 10.0.1.0 -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add somehost 10.0.1.0 -force",
+    "command_issued": "host a add somehost 10.0.1.0 -force",
     "ok": [
       "Added ipaddress 10.0.1.0 to somehost.example.org"
     ],
@@ -12879,10 +12879,10 @@
     "time": null
   },
   {
-    "command": "host a_remove somehost 10.0.1.0",
+    "command": "host a remove somehost 10.0.1.0",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_remove somehost 10.0.1.0 # force not required for removal",
+    "command_issued": "host a remove somehost 10.0.1.0 # force not required for removal",
     "ok": [
       "Removed ipaddress 10.0.1.0 from somehost.example.org"
     ],
@@ -12900,10 +12900,10 @@
     "time": null
   },
   {
-    "command": "host a_add somehost 10.0.1.255",
+    "command": "host a add somehost 10.0.1.255",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add somehost 10.0.1.255 # force again (broadcast address)",
+    "command_issued": "host a add somehost 10.0.1.255 # force again (broadcast address)",
     "ok": [],
     "warning": [
       "IP 10.0.1.255 is the broadcast address of network 10.0.1.0/24, must force"
@@ -12980,10 +12980,10 @@
     "time": null
   },
   {
-    "command": "host a_add somehost 10.0.1.255 -force",
+    "command": "host a add somehost 10.0.1.255 -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add somehost 10.0.1.255 -force",
+    "command_issued": "host a add somehost 10.0.1.255 -force",
     "ok": [
       "Added ipaddress 10.0.1.255 to somehost.example.org"
     ],
@@ -13062,10 +13062,10 @@
     "time": null
   },
   {
-    "command": "host a_change -old 10.0.1.255 -new 10.0.1.0 somehost",
+    "command": "host a change -old 10.0.1.255 -new 10.0.1.0 somehost",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_change -old 10.0.1.255 -new 10.0.1.0 somehost # changing to network address, requires force",
+    "command_issued": "host a change -old 10.0.1.255 -new 10.0.1.0 somehost # changing to network address, requires force",
     "ok": [],
     "warning": [
       "IP 10.0.1.0 is the network address of network 10.0.1.0/24, must force"
@@ -13099,10 +13099,10 @@
     "time": null
   },
   {
-    "command": "host a_change -old 10.0.1.255 -new 10.0.1.0 somehost -force",
+    "command": "host a change -old 10.0.1.255 -new 10.0.1.0 somehost -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_change -old 10.0.1.255 -new 10.0.1.0 somehost -force",
+    "command_issued": "host a change -old 10.0.1.255 -new 10.0.1.0 somehost -force",
     "ok": [
       "changed ip 10.0.1.255 to 10.0.1.0 for somehost.example.org"
     ],
@@ -13670,10 +13670,10 @@
     "time": null
   },
   {
-    "command": "host a_remove somehost 10.0.1.255",
+    "command": "host a remove somehost 10.0.1.255",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_remove somehost 10.0.1.255 # cleanup",
+    "command_issued": "host a remove somehost 10.0.1.255 # cleanup",
     "ok": [
       "Removed ipaddress 10.0.1.255 from somehost.example.org"
     ],
@@ -13736,10 +13736,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add somehost 2001:db8::",
+    "command": "host aaaa add somehost 2001:db8::",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add somehost 2001:db8:: # should require force because it is a network address",
+    "command_issued": "host aaaa add somehost 2001:db8:: # should require force because it is a network address",
     "ok": [],
     "warning": [
       "IP 2001:db8:: is the network address of network 2001:db8::/64, must force"
@@ -13818,10 +13818,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add somehost 2001:db8:: -force",
+    "command": "host aaaa add somehost 2001:db8:: -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add somehost 2001:db8:: -force",
+    "command_issued": "host aaaa add somehost 2001:db8:: -force",
     "ok": [
       "Added ipaddress 2001:db8:: to somehost.example.org"
     ],
@@ -13894,10 +13894,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_remove somehost 2001:db8::",
+    "command": "host aaaa remove somehost 2001:db8::",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_remove somehost 2001:db8:: # force not required for removal",
+    "command_issued": "host aaaa remove somehost 2001:db8:: # force not required for removal",
     "ok": [
       "Removed ipaddress 2001:db8:: from somehost.example.org"
     ],
@@ -13915,10 +13915,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add somehost 2001:db8::ffff:ffff:ffff:ffff",
+    "command": "host aaaa add somehost 2001:db8::ffff:ffff:ffff:ffff",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add somehost 2001:db8::ffff:ffff:ffff:ffff # force again (broadcast address)",
+    "command_issued": "host aaaa add somehost 2001:db8::ffff:ffff:ffff:ffff # force again (broadcast address)",
     "ok": [],
     "warning": [
       "IP 2001:db8::ffff:ffff:ffff:ffff is the broadcast address of network 2001:db8::/64, must force"
@@ -13997,10 +13997,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add somehost 2001:db8::ffff:ffff:ffff:ffff -force",
+    "command": "host aaaa add somehost 2001:db8::ffff:ffff:ffff:ffff -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add somehost 2001:db8::ffff:ffff:ffff:ffff -force",
+    "command_issued": "host aaaa add somehost 2001:db8::ffff:ffff:ffff:ffff -force",
     "ok": [
       "Added ipaddress 2001:db8::ffff:ffff:ffff:ffff to somehost.example.org"
     ],
@@ -14073,10 +14073,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost",
+    "command": "host aaaa change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost # changing to network address, requires force",
+    "command_issued": "host aaaa change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost # changing to network address, requires force",
     "ok": [],
     "warning": [
       "IP 2001:db8:: is the network address of network 2001:db8::/64, must force"
@@ -14118,10 +14118,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost -force",
+    "command": "host aaaa change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost -force",
+    "command_issued": "host aaaa change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost -force",
     "ok": [
       "changed ip 2001:db8::ffff:ffff:ffff:ffff to 2001:db8:: for somehost.example.org"
     ],
@@ -14141,10 +14141,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_remove somehost 2001:db8::ffff:ffff:ffff:ffff",
+    "command": "host aaaa remove somehost 2001:db8::ffff:ffff:ffff:ffff",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_remove somehost 2001:db8::ffff:ffff:ffff:ffff # force not required for removal",
+    "command_issued": "host aaaa remove somehost 2001:db8::ffff:ffff:ffff:ffff # force not required for removal",
     "ok": [],
     "warning": [
       "Host somehost.example.org does not have IP 2001:db8::ffff:ffff:ffff:ffff"
@@ -14814,10 +14814,10 @@
     "time": null
   },
   {
-    "command": "network remove 2001:db8::/64 -f",
+    "command": "network delete 2001:db8::/64 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network remove 2001:db8::/64 -f",
+    "command_issued": "network delete 2001:db8::/64 -f",
     "ok": [
       "Removed network 2001:db8::/64"
     ],
@@ -15247,10 +15247,10 @@
     "time": null
   },
   {
-    "command": "group host_add mygroup testhost2",
+    "command": "group host add mygroup testhost2",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group host_add mygroup testhost2",
+    "command_issued": "group host add mygroup testhost2",
     "ok": [
       "Added host 'testhost2.example.org' to 'mygroup'"
     ],
@@ -15330,10 +15330,10 @@
     "time": null
   },
   {
-    "command": "group owner_add mygroup myself",
+    "command": "group owner add mygroup myself",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group owner_add mygroup myself",
+    "command_issued": "group owner add mygroup myself",
     "ok": [
       "Added owner 'myself' to 'mygroup'"
     ],
@@ -15379,10 +15379,10 @@
     "time": null
   },
   {
-    "command": "group host_remove mygroup testhost2",
+    "command": "group host remove mygroup testhost2",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group host_remove mygroup testhost2",
+    "command_issued": "group host remove mygroup testhost2",
     "ok": [
       "Removed host 'testhost2.example.org' from 'mygroup'"
     ],
@@ -15743,10 +15743,10 @@
     "time": null
   },
   {
-    "command": "group group_add mygroup yourgroup",
+    "command": "group group add mygroup yourgroup",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group group_add mygroup yourgroup",
+    "command_issued": "group group add mygroup yourgroup",
     "ok": [
       "Added group 'yourgroup' to 'mygroup'"
     ],
@@ -15979,10 +15979,10 @@
     "time": null
   },
   {
-    "command": "group group_remove mygroup yourgroup",
+    "command": "group group remove mygroup yourgroup",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group group_remove mygroup yourgroup",
+    "command_issued": "group group remove mygroup yourgroup",
     "ok": [
       "Removed group 'yourgroup' from 'mygroup'"
     ],
@@ -16000,10 +16000,10 @@
     "time": null
   },
   {
-    "command": "group owner_add mygroup anotherowner",
+    "command": "group owner add mygroup anotherowner",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group owner_add mygroup anotherowner",
+    "command_issued": "group owner add mygroup anotherowner",
     "ok": [
       "Added owner 'anotherowner' to 'mygroup'"
     ],
@@ -16050,10 +16050,10 @@
     "time": null
   },
   {
-    "command": "group owner_remove mygroup myself",
+    "command": "group owner remove mygroup myself",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "group owner_remove mygroup myself",
+    "command_issued": "group owner remove mygroup myself",
     "ok": [
       "Removed owner 'myself' from 'mygroup'"
     ],
@@ -16600,10 +16600,10 @@
     "time": null
   },
   {
-    "command": "zone delegation_create example.org wut.example.org ns2.example.org -force",
+    "command": "zone delegation create example.org wut.example.org ns2.example.org -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone delegation_create example.org wut.example.org ns2.example.org -force",
+    "command_issued": "zone delegation create example.org wut.example.org ns2.example.org -force",
     "ok": [
       "Created zone delegation wut.example.org"
     ],
@@ -16779,10 +16779,10 @@
     "time": null
   },
   {
-    "command": "zone delegation_list example.org",
+    "command": "zone delegation list example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone delegation_list example.org",
+    "command_issued": "zone delegation list example.org",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17028,10 +17028,10 @@
     "time": null
   },
   {
-    "command": "zone delegation_comment_remove example.org wut.example.org",
+    "command": "zone delegation comment unset example.org wut.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone delegation_comment_remove example.org wut.example.org",
+    "command_issued": "zone delegation comment unset example.org wut.example.org",
     "ok": [
       "Removed comment for wut.example.org"
     ],
@@ -17121,10 +17121,10 @@
     "time": null
   },
   {
-    "command": "zone delegation_delete example.org wut.example.org",
+    "command": "zone delegation delete example.org wut.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "zone delegation_delete example.org wut.example.org",
+    "command_issued": "zone delegation delete example.org wut.example.org",
     "ok": [
       "Removed zone delegation wut.example.org"
     ],
@@ -17170,10 +17170,10 @@
     "time": null
   },
   {
-    "command": "policy atom_create apple \"Here's the description\"",
+    "command": "policy atom create apple \"Here's the description\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_create apple \"Here's the description\"",
+    "command_issued": "policy atom create apple \"Here's the description\"",
     "ok": [
       "Created new atom apple"
     ],
@@ -17216,10 +17216,10 @@
     "time": null
   },
   {
-    "command": "policy atom_create orange \"Round and orange\"",
+    "command": "policy atom create orange \"Round and orange\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_create orange \"Round and orange\"",
+    "command_issued": "policy atom create orange \"Round and orange\"",
     "ok": [
       "Created new atom orange"
     ],
@@ -17303,10 +17303,10 @@
     "time": null
   },
   {
-    "command": "policy list_atoms ppl",
+    "command": "policy atom list ppl",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy list_atoms ppl",
+    "command_issued": "policy atom list ppl",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17337,10 +17337,10 @@
     "time": null
   },
   {
-    "command": "policy role_create fruit \"5 a day\"",
+    "command": "policy role create fruit \"5 a day\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy role_create fruit \"5 a day\"",
+    "command_issued": "policy role create fruit \"5 a day\"",
     "ok": [
       "Created new role 'fruit'"
     ],
@@ -17385,10 +17385,10 @@
     "time": null
   },
   {
-    "command": "policy list_roles *",
+    "command": "policy role list *",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy list_roles *",
+    "command_issued": "policy role list *",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17422,10 +17422,10 @@
     "time": null
   },
   {
-    "command": "policy list_roles fru",
+    "command": "policy role list fru",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy list_roles fru",
+    "command_issued": "policy role list fru",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17459,10 +17459,10 @@
     "time": null
   },
   {
-    "command": "policy add_atom fruit apple",
+    "command": "policy role atom add fruit apple",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy add_atom fruit apple",
+    "command_issued": "policy role atom add fruit apple",
     "ok": [
       "Added atom 'apple' to role 'fruit'"
     ],
@@ -17518,10 +17518,10 @@
     "time": null
   },
   {
-    "command": "policy add_atom fruit orange",
+    "command": "policy role atom add fruit orange",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy add_atom fruit orange",
+    "command_issued": "policy role atom add fruit orange",
     "ok": [
       "Added atom 'orange' to role 'fruit'"
     ],
@@ -17676,10 +17676,10 @@
     "time": null
   },
   {
-    "command": "policy list_members fruit",
+    "command": "policy role atom list fruit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy list_members fruit",
+    "command_issued": "policy role atom list fruit",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17692,10 +17692,10 @@
     "time": null
   },
   {
-    "command": "policy atom_history apple",
+    "command": "policy atom history apple",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_history apple",
+    "command_issued": "policy atom history apple",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17780,10 +17780,10 @@
     "time": null
   },
   {
-    "command": "policy atom_delete apple",
+    "command": "policy atom delete apple",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_delete apple  # Should fail because 'apple' is used in role 'fruit'",
+    "command_issued": "policy atom delete apple  # Should fail because 'apple' is used in role 'fruit'",
     "ok": [],
     "warning": [
       "Atom 'apple' used in roles: fruit"
@@ -17811,10 +17811,10 @@
     "time": null
   },
   {
-    "command": "policy remove_atom fruit apple",
+    "command": "policy role atom remove fruit apple",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy remove_atom fruit apple",
+    "command_issued": "policy role atom remove fruit apple",
     "ok": [
       "Removed atom 'apple' from role 'fruit'"
     ],
@@ -17832,10 +17832,10 @@
     "time": null
   },
   {
-    "command": "policy atom_history apple",
+    "command": "policy atom history apple",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_history apple",
+    "command_issued": "policy atom history apple",
     "ok": [],
     "warning": [],
     "error": [],
@@ -17934,10 +17934,10 @@
     "time": null
   },
   {
-    "command": "policy atom_delete apple",
+    "command": "policy atom delete apple",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_delete apple",
+    "command_issued": "policy atom delete apple",
     "ok": [
       "Deleted atom apple"
     ],
@@ -17967,10 +17967,10 @@
     "time": null
   },
   {
-    "command": "policy set_description orange \"Juicy\"",
+    "command": "policy description set orange \"Juicy\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy set_description orange \"Juicy\"",
+    "command_issued": "policy description set orange \"Juicy\"",
     "ok": [
       "updated description to 'Juicy' for 'orange'"
     ],
@@ -18257,10 +18257,10 @@
     "time": null
   },
   {
-    "command": "policy host_add tangerine foo",
+    "command": "policy role host add tangerine foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy host_add tangerine foo # should fail, tangerine is an atom, not a role",
+    "command_issued": "policy role host add tangerine foo # should fail, tangerine is an atom, not a role",
     "ok": [],
     "warning": [
       "Role 'tangerine' not found."
@@ -18288,10 +18288,10 @@
     "time": null
   },
   {
-    "command": "policy host_add fruit foo",
+    "command": "policy role host add fruit foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy host_add fruit foo",
+    "command_issued": "policy role host add fruit foo",
     "ok": [
       "Added host foo.example.org to role 'fruit'"
     ],
@@ -18332,10 +18332,10 @@
     "time": null
   },
   {
-    "command": "policy list_hosts fruit",
+    "command": "policy role host list fruit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy list_hosts fruit",
+    "command_issued": "policy role host list fruit",
     "ok": [],
     "warning": [],
     "error": [],
@@ -18370,10 +18370,10 @@
     "time": null
   },
   {
-    "command": "policy host_list foo",
+    "command": "policy host list foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy host_list foo",
+    "command_issued": "policy host list foo",
     "ok": [],
     "warning": [],
     "error": [],
@@ -18445,10 +18445,10 @@
     "time": null
   },
   {
-    "command": "policy host_remove fruit foo",
+    "command": "policy role host remove fruit foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy host_remove fruit foo",
+    "command_issued": "policy role host remove fruit foo",
     "ok": [
       "Removed host 'foo.example.org' from role 'fruit'"
     ],
@@ -18466,10 +18466,10 @@
     "time": null
   },
   {
-    "command": "policy remove_atom fruit banana",
+    "command": "policy role atom remove fruit banana",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy remove_atom fruit banana # should fail",
+    "command_issued": "policy role atom remove fruit banana # should fail",
     "ok": [],
     "warning": [],
     "error": [
@@ -18515,10 +18515,10 @@
     "time": null
   },
   {
-    "command": "policy remove_atom fruit tangerine",
+    "command": "policy role atom remove fruit tangerine",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy remove_atom fruit tangerine",
+    "command_issued": "policy role atom remove fruit tangerine",
     "ok": [
       "Removed atom 'tangerine' from role 'fruit'"
     ],
@@ -18536,10 +18536,10 @@
     "time": null
   },
   {
-    "command": "policy role_delete vegetables",
+    "command": "policy role delete vegetables",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy role_delete vegetables  # fails, that role doesn't exist",
+    "command_issued": "policy role delete vegetables  # fails, that role doesn't exist",
     "ok": [],
     "warning": [
       "Role 'vegetables' not found."
@@ -18567,10 +18567,10 @@
     "time": null
   },
   {
-    "command": "policy role_history fruit",
+    "command": "policy role history fruit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy role_history fruit",
+    "command_issued": "policy role history fruit",
     "ok": [],
     "warning": [],
     "error": [],
@@ -18802,10 +18802,10 @@
     "time": null
   },
   {
-    "command": "policy role_delete fruit",
+    "command": "policy role delete fruit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy role_delete fruit",
+    "command_issued": "policy role delete fruit",
     "ok": [
       "Deleted role 'fruit'"
     ],
@@ -18837,10 +18837,10 @@
     "time": null
   },
   {
-    "command": "policy atom_delete tangerine",
+    "command": "policy atom delete tangerine",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy atom_delete tangerine",
+    "command_issued": "policy atom delete tangerine",
     "ok": [
       "Deleted atom tangerine"
     ],
@@ -18928,10 +18928,10 @@
     "time": null
   },
   {
-    "command": "permission network_add 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
+    "command": "permission network add 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission network_add 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
+    "command_issued": "permission network add 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
     "ok": [
       "Added permission to 10.0.0.0/24"
     ],
@@ -19022,10 +19022,10 @@
     "time": null
   },
   {
-    "command": "permission network_remove 10.0.0.0/24 othergroup \"[abc]*.uio.no\"",
+    "command": "permission network remove 10.0.0.0/24 othergroup \"[abc]*.uio.no\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission network_remove 10.0.0.0/24 othergroup \"[abc]*.uio.no\"  # fails, no match",
+    "command_issued": "permission network remove 10.0.0.0/24 othergroup \"[abc]*.uio.no\"  # fails, no match",
     "ok": [],
     "warning": [
       "Permission not found for group='othergroup', range='10.0.0.0/24', regex='[abc]*.uio.no'."
@@ -19049,10 +19049,10 @@
     "time": null
   },
   {
-    "command": "permission network_remove 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
+    "command": "permission network remove 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission network_remove 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
+    "command_issued": "permission network remove 10.0.0.0/24 somegroup \"[abc]+.uio.no\"",
     "ok": [
       "Removed permission for 10.0.0.0/24"
     ],
@@ -19268,10 +19268,10 @@
     "time": null
   },
   {
-    "command": "host a_add foo 10.0.0.5",
+    "command": "host a add foo 10.0.0.5",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add foo 10.0.0.5",
+    "command_issued": "host a add foo 10.0.0.5",
     "ok": [
       "Added ipaddress 10.0.0.5 to foo.example.org"
     ],
@@ -19833,10 +19833,10 @@
     "time": null
   },
   {
-    "command": "host a_remove foo 10.0.0.5",
+    "command": "host a remove foo 10.0.0.5",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_remove foo 10.0.0.5",
+    "command_issued": "host a remove foo 10.0.0.5",
     "ok": [
       "Removed ipaddress 10.0.0.5 from foo.example.org"
     ],
@@ -19963,10 +19963,10 @@
     "time": null
   },
   {
-    "command": "host a_add foo 10.0.0.5",
+    "command": "host a add foo 10.0.0.5",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add foo 10.0.0.5",
+    "command_issued": "host a add foo 10.0.0.5",
     "ok": [
       "Added ipaddress 10.0.0.5 to foo.example.org"
     ],
@@ -20085,10 +20085,10 @@
     "time": null
   },
   {
-    "command": "host a_add foo 10.0.0.6 -f",
+    "command": "host a add foo 10.0.0.6 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add foo 10.0.0.6 -f",
+    "command_issued": "host a add foo 10.0.0.6 -f",
     "ok": [
       "Added ipaddress 10.0.0.6 to foo.example.org"
     ],
@@ -20217,10 +20217,10 @@
     "time": null
   },
   {
-    "command": "host a_remove foo 10.0.0.6",
+    "command": "host a remove foo 10.0.0.6",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_remove foo 10.0.0.6",
+    "command_issued": "host a remove foo 10.0.0.6",
     "ok": [
       "Removed ipaddress 10.0.0.6 from foo.example.org"
     ],
@@ -20396,10 +20396,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add foo 2001:db9::5 -f",
+    "command": "host aaaa add foo 2001:db9::5 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add foo 2001:db9::5 -f",
+    "command_issued": "host aaaa add foo 2001:db9::5 -f",
     "ok": [
       "Added ipaddress 2001:db9::5 to foo.example.org"
     ],
@@ -20617,10 +20617,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_remove foo 2001:db9::5",
+    "command": "host aaaa remove foo 2001:db9::5",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_remove foo 2001:db9::5",
+    "command_issued": "host aaaa remove foo 2001:db9::5",
     "ok": [
       "Removed ipaddress 2001:db9::5 from foo.example.org"
     ],
@@ -20638,10 +20638,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add foo 2001:db8::5 -f",
+    "command": "host aaaa add foo 2001:db8::5 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add foo 2001:db8::5 -f",
+    "command_issued": "host aaaa add foo 2001:db8::5 -f",
     "ok": [
       "Added ipaddress 2001:db8::5 to foo.example.org"
     ],
@@ -21060,10 +21060,10 @@
     "time": null
   },
   {
-    "command": "network remove 2001:db8::/64 -f",
+    "command": "network delete 2001:db8::/64 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network remove 2001:db8::/64 -f",
+    "command_issued": "network delete 2001:db8::/64 -f",
     "ok": [
       "Removed network 2001:db8::/64"
     ],
@@ -21283,10 +21283,10 @@
     "time": null
   },
   {
-    "command": "host add foo -ip 10.0.0.10 -contact hi@ho.com -comment \"meh\" -macaddress 11:22:33:aa:bb:cc",
+    "command": "host create foo -ip 10.0.0.10 -contact hi@ho.com -comment \"meh\" -macaddress 11:22:33:aa:bb:cc",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host add foo -ip 10.0.0.10 -contact hi@ho.com -comment \"meh\" -macaddress 11:22:33:aa:bb:cc",
+    "command_issued": "host create foo -ip 10.0.0.10 -contact hi@ho.com -comment \"meh\" -macaddress 11:22:33:aa:bb:cc",
     "ok": [
       "Created host foo.example.org"
     ],
@@ -21641,10 +21641,10 @@
     "time": null
   },
   {
-    "command": "host find -contact hi*",
+    "command": "host list -contact hi*",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host find -contact hi*",
+    "command_issued": "host list -contact hi*",
     "ok": [],
     "warning": [],
     "error": [],
@@ -21715,10 +21715,10 @@
     "time": null
   },
   {
-    "command": "host find -comment meh",
+    "command": "host list -comment meh",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host find -comment meh",
+    "command_issued": "host list -comment meh",
     "ok": [],
     "warning": [],
     "error": [],
@@ -21789,10 +21789,10 @@
     "time": null
   },
   {
-    "command": "host find -name f* -contact h* -comment m*",
+    "command": "host list -name f* -contact h* -comment m*",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host find -name f* -contact h* -comment m*",
+    "command_issued": "host list -name f* -contact h* -comment m*",
     "ok": [],
     "warning": [],
     "error": [],
@@ -21948,10 +21948,10 @@
     "time": null
   },
   {
-    "command": "host set_comment bar 'This is the comment'",
+    "command": "host comment set bar 'This is the comment'",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host set_comment bar 'This is the comment'",
+    "command_issued": "host comment set bar 'This is the comment'",
     "ok": [
       "Updated comment of bar.example.org to This is the comment"
     ],
@@ -22022,10 +22022,10 @@
     "time": null
   },
   {
-    "command": "host set_contact bar \"I'm the contact\"",
+    "command": "host contact set bar \"I'm the contact\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host set_contact bar \"I'm the contact\"   # fails because invalid email address",
+    "command_issued": "host contact set bar \"I'm the contact\"   # fails because invalid email address",
     "ok": [],
     "warning": [],
     "error": [
@@ -22108,10 +22108,10 @@
     "time": null
   },
   {
-    "command": "host set_contact bar me@example.org",
+    "command": "host contact set bar me@example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host set_contact bar me@example.org",
+    "command_issued": "host contact set bar me@example.org",
     "ok": [
       "Set contact of bar.example.org to me@example.org"
     ],
@@ -22133,10 +22133,10 @@
     "time": null
   },
   {
-    "command": "host a_add bar 10.0.0.12",
+    "command": "host a add bar 10.0.0.12",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add bar 10.0.0.12  # must force",
+    "command_issued": "host a add bar 10.0.0.12  # must force",
     "ok": [],
     "warning": [
       "Host bar.example.org already has one or more ip addresses, must force"
@@ -22221,10 +22221,10 @@
     "time": null
   },
   {
-    "command": "host a_add bar 10.0.0.12 -f",
+    "command": "host a add bar 10.0.0.12 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add bar 10.0.0.12 -f",
+    "command_issued": "host a add bar 10.0.0.12 -f",
     "ok": [
       "Added ipaddress 10.0.0.12 to bar.example.org"
     ],
@@ -22310,10 +22310,10 @@
     "time": null
   },
   {
-    "command": "host a_add bar 10.0.0.13 -macaddress 11:22:33:44:55:66 -force",
+    "command": "host a add bar 10.0.0.13 -macaddress 11:22:33:44:55:66 -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_add bar 10.0.0.13 -macaddress 11:22:33:44:55:66 -force",
+    "command_issued": "host a add bar 10.0.0.13 -macaddress 11:22:33:44:55:66 -force",
     "ok": [
       "Added ipaddress 10.0.0.13 to bar.example.org"
     ],
@@ -22429,10 +22429,10 @@
     "time": null
   },
   {
-    "command": "host a_change -old 10.0.0.12 -new 10.0.0.14 bar",
+    "command": "host a change -old 10.0.0.12 -new 10.0.0.14 bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_change -old 10.0.0.12 -new 10.0.0.14 bar",
+    "command_issued": "host a change -old 10.0.0.12 -new 10.0.0.14 bar",
     "ok": [
       "changed ip 10.0.0.12 to 10.0.0.14 for bar.example.org"
     ],
@@ -22498,10 +22498,10 @@
     "time": null
   },
   {
-    "command": "host a_change -old 10.0.0.13 -new 10.0.0.15 bar",
+    "command": "host a change -old 10.0.0.13 -new 10.0.0.15 bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_change -old 10.0.0.13 -new 10.0.0.15 bar   # has mac addr, should keep it assigned to the new ip",
+    "command_issued": "host a change -old 10.0.0.13 -new 10.0.0.15 bar   # has mac addr, should keep it assigned to the new ip",
     "ok": [
       "changed ip 10.0.0.13 to 10.0.0.15 for bar.example.org"
     ],
@@ -22632,10 +22632,10 @@
     "time": null
   },
   {
-    "command": "host a_remove bar 10.0.0.13",
+    "command": "host a remove bar 10.0.0.13",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_remove bar 10.0.0.13",
+    "command_issued": "host a remove bar 10.0.0.13",
     "ok": [],
     "warning": [
       "Host bar.example.org does not have IP 10.0.0.13"
@@ -22835,10 +22835,10 @@
     "time": null
   },
   {
-    "command": "host a_move -ip 10.0.0.10 -fromhost bar -tohost baz",
+    "command": "host a move -ip 10.0.0.10 -fromhost bar -tohost baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_move -ip 10.0.0.10 -fromhost bar -tohost baz",
+    "command_issued": "host a move -ip 10.0.0.10 -fromhost bar -tohost baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -22960,10 +22960,10 @@
     "time": null
   },
   {
-    "command": "host a_show baz",
+    "command": "host a show baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_show baz",
+    "command_issued": "host a show baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -23021,10 +23021,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add bar 2001:db8::/64",
+    "command": "host aaaa add bar 2001:db8::/64",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add bar 2001:db8::/64  # must force",
+    "command_issued": "host aaaa add bar 2001:db8::/64  # must force",
     "ok": [],
     "warning": [
       "Host bar.example.org already has one or more ip addresses, must force"
@@ -23123,10 +23123,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add bar 2001:db8::11 -f",
+    "command": "host aaaa add bar 2001:db8::11 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add bar 2001:db8::11 -f",
+    "command_issued": "host aaaa add bar 2001:db8::11 -f",
     "ok": [
       "Added ipaddress 2001:db8::11 to bar.example.org"
     ],
@@ -23241,10 +23241,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_add bar 2001:db8::12 -macaddress 11:22:33:44:55:67 -f",
+    "command": "host aaaa add bar 2001:db8::12 -macaddress 11:22:33:44:55:67 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_add bar 2001:db8::12 -macaddress 11:22:33:44:55:67 -f",
+    "command_issued": "host aaaa add bar 2001:db8::12 -macaddress 11:22:33:44:55:67 -f",
     "ok": [
       "Added ipaddress 2001:db8::12 to bar.example.org"
     ],
@@ -23470,10 +23470,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_show bar",
+    "command": "host aaaa show bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_show bar",
+    "command_issued": "host aaaa show bar",
     "ok": [],
     "warning": [],
     "error": [],
@@ -23486,10 +23486,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_change -old 2001:db8::11 -new 2001:db8::13 bar",
+    "command": "host aaaa change -old 2001:db8::11 -new 2001:db8::13 bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_change -old 2001:db8::11 -new 2001:db8::13 bar",
+    "command_issued": "host aaaa change -old 2001:db8::11 -new 2001:db8::13 bar",
     "ok": [
       "changed ip 2001:db8::11 to 2001:db8::13 for bar.example.org"
     ],
@@ -23555,10 +23555,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_change -old 2001:db8::12 -new 2001:db8::14 bar",
+    "command": "host aaaa change -old 2001:db8::12 -new 2001:db8::14 bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_change -old 2001:db8::12 -new 2001:db8::14 bar  # has mac addr, should keep it assigned to the new ip",
+    "command_issued": "host aaaa change -old 2001:db8::12 -new 2001:db8::14 bar  # has mac addr, should keep it assigned to the new ip",
     "ok": [
       "changed ip 2001:db8::12 to 2001:db8::14 for bar.example.org"
     ],
@@ -23696,10 +23696,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_remove bar 2001:db8::13",
+    "command": "host aaaa remove bar 2001:db8::13",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_remove bar 2001:db8::13",
+    "command_issued": "host aaaa remove bar 2001:db8::13",
     "ok": [
       "Removed ipaddress 2001:db8::13 from bar.example.org"
     ],
@@ -23789,10 +23789,10 @@
     "time": null
   },
   {
-    "command": "host aaaa_move -ip 2001:db8::14 -fromhost bar -tohost baz",
+    "command": "host aaaa move -ip 2001:db8::14 -fromhost bar -tohost baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host aaaa_move -ip 2001:db8::14 -fromhost bar -tohost baz",
+    "command_issued": "host aaaa move -ip 2001:db8::14 -fromhost bar -tohost baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -23922,10 +23922,10 @@
     "time": null
   },
   {
-    "command": "host a_show baz",
+    "command": "host a show baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host a_show baz",
+    "command_issued": "host a show baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -23990,10 +23990,10 @@
     "time": null
   },
   {
-    "command": "host cname_add bar fubar",
+    "command": "host cname add bar fubar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host cname_add bar fubar",
+    "command_issued": "host cname add bar fubar",
     "ok": [
       "Added CNAME fubar.example.org for bar.example.org."
     ],
@@ -24268,10 +24268,10 @@
     "time": null
   },
   {
-    "command": "host cname_show bar",
+    "command": "host cname show bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host cname_show bar",
+    "command_issued": "host cname show bar",
     "ok": [],
     "warning": [],
     "error": [],
@@ -24282,10 +24282,10 @@
     "time": null
   },
   {
-    "command": "host cname_remove bar fubar",
+    "command": "host cname remove bar fubar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host cname_remove bar fubar",
+    "command_issued": "host cname remove bar fubar",
     "ok": [],
     "warning": [],
     "error": [],
@@ -24333,10 +24333,10 @@
     "time": null
   },
   {
-    "command": "host hinfo_add baz x86 Win",
+    "command": "host hinfo add baz x86 Win",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host hinfo_add baz x86 Win",
+    "command_issued": "host hinfo add baz x86 Win",
     "ok": [
       "Added HINFO record for baz.example.org."
     ],
@@ -24417,10 +24417,10 @@
     "time": null
   },
   {
-    "command": "host hinfo_show baz",
+    "command": "host hinfo show baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host hinfo_show baz",
+    "command_issued": "host hinfo show baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -24503,10 +24503,10 @@
     "time": null
   },
   {
-    "command": "host hinfo_remove baz",
+    "command": "host hinfo remove baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host hinfo_remove baz",
+    "command_issued": "host hinfo remove baz",
     "ok": [
       "Removed HINFO record for baz.example.org."
     ],
@@ -24524,10 +24524,10 @@
     "time": null
   },
   {
-    "command": "host loc_add baz \"52 22 23.000 N 4 53 32.000 E -2.00m 0.00m 10000m 10m\"",
+    "command": "host loc add baz \"52 22 23.000 N 4 53 32.000 E -2.00m 0.00m 10000m 10m\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host loc_add baz \"52 22 23.000 N 4 53 32.000 E -2.00m 0.00m 10000m 10m\"",
+    "command_issued": "host loc add baz \"52 22 23.000 N 4 53 32.000 E -2.00m 0.00m 10000m 10m\"",
     "ok": [
       "Added LOC record for baz.example.org."
     ],
@@ -24606,10 +24606,10 @@
     "time": null
   },
   {
-    "command": "host loc_show baz",
+    "command": "host loc show baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host loc_show baz",
+    "command_issued": "host loc show baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -24678,10 +24678,10 @@
     "time": null
   },
   {
-    "command": "host loc_remove baz",
+    "command": "host loc remove baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host loc_remove baz",
+    "command_issued": "host loc remove baz",
     "ok": [
       "Removed LOC for baz.example.org."
     ],
@@ -24711,10 +24711,10 @@
     "time": null
   },
   {
-    "command": "host mx_add baz 10 mail.example.org",
+    "command": "host mx add baz 10 mail.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host mx_add baz 10 mail.example.org",
+    "command_issued": "host mx add baz 10 mail.example.org",
     "ok": [
       "Added MX record to baz.example.org."
     ],
@@ -24795,10 +24795,10 @@
     "time": null
   },
   {
-    "command": "host mx_show baz",
+    "command": "host mx show baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host mx_show baz",
+    "command_issued": "host mx show baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -24930,10 +24930,10 @@
     "time": null
   },
   {
-    "command": "host mx_remove baz 10 mail.example.org",
+    "command": "host mx remove baz 10 mail.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host mx_remove baz 10 mail.example.org",
+    "command_issued": "host mx remove baz 10 mail.example.org",
     "ok": [
       "Deleted MX mail.example.org with priority 10 from baz.example.org."
     ],
@@ -24971,10 +24971,10 @@
     "time": null
   },
   {
-    "command": "host naptr_add -name baz -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command": "host naptr add -name baz -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_add -name baz -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command_issued": "host naptr add -name baz -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
     "ok": [
       "Added NAPTR record to baz.example.org."
     ],
@@ -25075,10 +25075,10 @@
     "time": null
   },
   {
-    "command": "host naptr_show baz",
+    "command": "host naptr show baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_show baz",
+    "command_issued": "host naptr show baz",
     "ok": [],
     "warning": [],
     "error": [],
@@ -25155,10 +25155,10 @@
     "time": null
   },
   {
-    "command": "host naptr_remove -name baz -preference 16384 -order 3 -flag u -service \"sip\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command": "host naptr remove -name baz -preference 16384 -order 3 -flag u -service \"sip\" -regex \"[abc]+\" -replacement \"wonk\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_remove -name baz -preference 16384 -order 3 -flag u -service \"sip\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command_issued": "host naptr remove -name baz -preference 16384 -order 3 -flag u -service \"sip\" -regex \"[abc]+\" -replacement \"wonk\"",
     "ok": [
       "Deleted NAPTR record from baz.example.org."
     ],
@@ -25176,10 +25176,10 @@
     "time": null
   },
   {
-    "command": "host naptr_add -name baz -preference 101 -order 4 -flag s -service http+I2R -regex \"\" -replacement .",
+    "command": "host naptr add -name baz -preference 101 -order 4 -flag s -service http+I2R -regex \"\" -replacement .",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_add -name baz -preference 101 -order 4 -flag s -service http+I2R -regex \"\" -replacement .",
+    "command_issued": "host naptr add -name baz -preference 101 -order 4 -flag s -service http+I2R -regex \"\" -replacement .",
     "ok": [
       "Added NAPTR record to baz.example.org."
     ],
@@ -25280,10 +25280,10 @@
     "time": null
   },
   {
-    "command": "host naptr_add -name baz -preference 101 -order 4 -flag s -service ftp+I2R -regex \"\" -replacement .",
+    "command": "host naptr add -name baz -preference 101 -order 4 -flag s -service ftp+I2R -regex \"\" -replacement .",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_add -name baz -preference 101 -order 4 -flag s -service ftp+I2R -regex \"\" -replacement .",
+    "command_issued": "host naptr add -name baz -preference 101 -order 4 -flag s -service ftp+I2R -regex \"\" -replacement .",
     "ok": [
       "Added NAPTR record to baz.example.org."
     ],
@@ -25396,10 +25396,10 @@
     "time": null
   },
   {
-    "command": "host naptr_remove -name baz -preference 101 -order 4 -replacement .",
+    "command": "host naptr remove -name baz -preference 101 -order 4 -replacement .",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_remove -name baz -preference 101 -order 4 -replacement . # fails, too many matches",
+    "command_issued": "host naptr remove -name baz -preference 101 -order 4 -replacement . # fails, too many matches",
     "ok": [],
     "warning": [
       "Use --force to delete all matching records."
@@ -25491,10 +25491,10 @@
     "time": null
   },
   {
-    "command": "host naptr_remove -name baz -preference 101 -order 4 -replacement . -force",
+    "command": "host naptr remove -name baz -preference 101 -order 4 -replacement . -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_remove -name baz -preference 101 -order 4 -replacement . -force",
+    "command_issued": "host naptr remove -name baz -preference 101 -order 4 -replacement . -force",
     "ok": [
       "Deleted NAPTR record from baz.example.org.",
       "Deleted NAPTR record from baz.example.org."
@@ -25519,10 +25519,10 @@
     "time": null
   },
   {
-    "command": "host ptr_add 10.0.0.20 baz.example.org",
+    "command": "host ptr add 10.0.0.20 baz.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ptr_add 10.0.0.20 baz.example.org",
+    "command_issued": "host ptr add 10.0.0.20 baz.example.org",
     "ok": [
       "Added PTR record 10.0.0.20 to baz.example.org."
     ],
@@ -25648,10 +25648,10 @@
     "time": null
   },
   {
-    "command": "host ptr_show 10.0.0.20",
+    "command": "host ptr show 10.0.0.20",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ptr_show 10.0.0.20",
+    "command_issued": "host ptr show 10.0.0.20",
     "ok": [],
     "warning": [],
     "error": [],
@@ -25930,10 +25930,10 @@
     "time": null
   },
   {
-    "command": "host ptr_change -ip 10.0.0.20 -old baz -new clover",
+    "command": "host ptr change -ip 10.0.0.20 -old baz -new clover",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ptr_change -ip 10.0.0.20 -old baz -new clover",
+    "command_issued": "host ptr change -ip 10.0.0.20 -old baz -new clover",
     "ok": [
       "Moved PTR record 10.0.0.20 from baz.example.org to clover.example.org."
     ],
@@ -26049,10 +26049,10 @@
     "time": null
   },
   {
-    "command": "host ptr_remove 10.0.0.20 clover",
+    "command": "host ptr remove 10.0.0.20 clover",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ptr_remove 10.0.0.20 clover",
+    "command_issued": "host ptr remove 10.0.0.20 clover",
     "ok": [
       "Removed PTR record 10.0.0.20 from clover.example.org."
     ],
@@ -26126,10 +26126,10 @@
     "time": null
   },
   {
-    "command": "host srv_add -name \"whatever\" -priority 1 -weight 1 -port 80 -host baz",
+    "command": "host srv add -name \"whatever\" -priority 1 -weight 1 -port 80 -host baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host srv_add -name \"whatever\" -priority 1 -weight 1 -port 80 -host baz  # doesn't work",
+    "command_issued": "host srv add -name \"whatever\" -priority 1 -weight 1 -port 80 -host baz  # doesn't work",
     "ok": [],
     "warning": [],
     "error": [
@@ -26287,10 +26287,10 @@
     "time": null
   },
   {
-    "command": "host srv_add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
+    "command": "host srv add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host srv_add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
+    "command_issued": "host srv add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
     "ok": [
       "Added SRV record _sip._tcp.example.org with target baz.example.org."
     ],
@@ -26367,10 +26367,10 @@
     "time": null
   },
   {
-    "command": "host srv_show \"_sip._tcp.example.org\"",
+    "command": "host srv show \"_sip._tcp.example.org\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host srv_show \"_sip._tcp.example.org\"",
+    "command_issued": "host srv show \"_sip._tcp.example.org\"",
     "ok": [],
     "warning": [],
     "error": [],
@@ -26477,10 +26477,10 @@
     "time": null
   },
   {
-    "command": "host srv_remove -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
+    "command": "host srv remove -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host srv_remove -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
+    "command_issued": "host srv remove -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host baz.example.org",
     "ok": [
       "Removed SRV record _sip._tcp.example.org from baz.example.org."
     ],
@@ -26586,10 +26586,10 @@
     "time": null
   },
   {
-    "command": "host sshfp_add bar 1 1 12345678abcde",
+    "command": "host sshfp add bar 1 1 12345678abcde",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host sshfp_add bar 1 1 12345678abcde",
+    "command_issued": "host sshfp add bar 1 1 12345678abcde",
     "ok": [
       "Added SSHFP record for bar.example.org."
     ],
@@ -26691,10 +26691,10 @@
     "time": null
   },
   {
-    "command": "host sshfp_show bar",
+    "command": "host sshfp show bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host sshfp_show bar",
+    "command_issued": "host sshfp show bar",
     "ok": [],
     "warning": [],
     "error": [],
@@ -26775,10 +26775,10 @@
     "time": null
   },
   {
-    "command": "host sshfp_remove -fingerprint 394875985 bar",
+    "command": "host sshfp remove -fingerprint 394875985 bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host sshfp_remove -fingerprint 394875985 bar   # not found",
+    "command_issued": "host sshfp remove -fingerprint 394875985 bar   # not found",
     "ok": [],
     "warning": [
       "No SSHFP found."
@@ -26802,10 +26802,10 @@
     "time": null
   },
   {
-    "command": "host sshfp_remove bar",
+    "command": "host sshfp remove bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host sshfp_remove bar",
+    "command_issued": "host sshfp remove bar",
     "ok": [
       "Removed SSHFP record with fingerprint 12345678abcde for bar.example.org."
     ],
@@ -26823,10 +26823,10 @@
     "time": null
   },
   {
-    "command": "host ttl_set bar 3600",
+    "command": "host ttl set bar 3600",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ttl_set bar 3600",
+    "command_issued": "host ttl set bar 3600",
     "ok": [
       "Set TTL for bar.example.org to 3600."
     ],
@@ -26969,10 +26969,10 @@
     "time": null
   },
   {
-    "command": "host ttl_show bar",
+    "command": "host ttl show bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ttl_show bar",
+    "command_issued": "host ttl show bar",
     "ok": [],
     "warning": [],
     "error": [],
@@ -27042,10 +27042,10 @@
     "time": null
   },
   {
-    "command": "host ttl_remove bar",
+    "command": "host ttl remove bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ttl_remove bar",
+    "command_issued": "host ttl remove bar",
     "ok": [
       "Set TTL for bar.example.org to default."
     ],
@@ -27130,10 +27130,10 @@
     "time": null
   },
   {
-    "command": "host txt_add bar \"Lorem ipsum dolor sit amet\"",
+    "command": "host txt add bar \"Lorem ipsum dolor sit amet\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host txt_add bar \"Lorem ipsum dolor sit amet\"",
+    "command_issued": "host txt add bar \"Lorem ipsum dolor sit amet\"",
     "ok": [
       "Added TXT record to bar.example.org."
     ],
@@ -27218,10 +27218,10 @@
     "time": null
   },
   {
-    "command": "host txt_show bar",
+    "command": "host txt show bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host txt_show bar",
+    "command_issued": "host txt show bar",
     "ok": [],
     "warning": [],
     "error": [],
@@ -27298,10 +27298,10 @@
     "time": null
   },
   {
-    "command": "host txt_remove bar \"Whatever\"",
+    "command": "host txt remove bar \"Whatever\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host txt_remove bar \"Whatever\"   # no match",
+    "command_issued": "host txt remove bar \"Whatever\"   # no match",
     "ok": [],
     "warning": [
       "bar.example.org has no TXT record matching 'Whatever'"
@@ -27325,10 +27325,10 @@
     "time": null
   },
   {
-    "command": "host txt_remove bar \"Lorem ipsum dolor sit amet\"",
+    "command": "host txt remove bar \"Lorem ipsum dolor sit amet\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host txt_remove bar \"Lorem ipsum dolor sit amet\"",
+    "command_issued": "host txt remove bar \"Lorem ipsum dolor sit amet\"",
     "ok": [
       "Removed TXT record 'Lorem ipsum dolor sit amet' from bar.example.org."
     ],
@@ -28332,10 +28332,10 @@
     "time": null
   },
   {
-    "command": "host mx_add foo 10 mail.example.org",
+    "command": "host mx add foo 10 mail.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host mx_add foo 10 mail.example.org",
+    "command_issued": "host mx add foo 10 mail.example.org",
     "ok": [
       "Added MX record to foo.example.org."
     ],
@@ -28699,10 +28699,10 @@
     "time": null
   },
   {
-    "command": "host ptr_add 10.0.0.11 foo.example.org",
+    "command": "host ptr add 10.0.0.11 foo.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ptr_add 10.0.0.11 foo.example.org",
+    "command_issued": "host ptr add 10.0.0.11 foo.example.org",
     "ok": [
       "Added PTR record 10.0.0.11 to foo.example.org."
     ],
@@ -29110,10 +29110,10 @@
     "time": null
   },
   {
-    "command": "host naptr_add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command": "host naptr add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command_issued": "host naptr add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
     "ok": [
       "Added NAPTR record to foo.example.org."
     ],
@@ -29501,10 +29501,10 @@
     "time": null
   },
   {
-    "command": "host srv_add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
+    "command": "host srv add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host srv_add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
+    "command_issued": "host srv add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
     "ok": [
       "Added SRV record _sip._tcp.example.org with target foo.example.org."
     ],
@@ -29950,10 +29950,10 @@
     "time": null
   },
   {
-    "command": "host cname_add foo fubar",
+    "command": "host cname add foo fubar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host cname_add foo fubar",
+    "command_issued": "host cname add foo fubar",
     "ok": [
       "Added CNAME fubar.example.org for foo.example.org."
     ],
@@ -30380,10 +30380,10 @@
     "time": null
   },
   {
-    "command": "host mx_add foo 10 mail.example.org",
+    "command": "host mx add foo 10 mail.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host mx_add foo 10 mail.example.org",
+    "command_issued": "host mx add foo 10 mail.example.org",
     "ok": [
       "Added MX record to foo.example.org."
     ],
@@ -30463,10 +30463,10 @@
     "time": null
   },
   {
-    "command": "host ptr_add 10.0.0.11 foo.example.org",
+    "command": "host ptr add 10.0.0.11 foo.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host ptr_add 10.0.0.11 foo.example.org",
+    "command_issued": "host ptr add 10.0.0.11 foo.example.org",
     "ok": [
       "Added PTR record 10.0.0.11 to foo.example.org."
     ],
@@ -30599,10 +30599,10 @@
     "time": null
   },
   {
-    "command": "host naptr_add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command": "host naptr add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host naptr_add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
+    "command_issued": "host naptr add -name foo -preference 16384 -order 3 -flag u -service \"SIP\" -regex \"[abc]+\" -replacement \"wonk\"",
     "ok": [
       "Added NAPTR record to foo.example.org."
     ],
@@ -30717,10 +30717,10 @@
     "time": null
   },
   {
-    "command": "host srv_add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
+    "command": "host srv add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host srv_add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
+    "command_issued": "host srv add -name \"_sip._tcp.example.org\" -priority 10 -weight 5 -port 3456 -host foo.example.org",
     "ok": [
       "Added SRV record _sip._tcp.example.org with target foo.example.org."
     ],
@@ -30905,10 +30905,10 @@
     "time": null
   },
   {
-    "command": "host cname_add foo fubar",
+    "command": "host cname add foo fubar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host cname_add foo fubar",
+    "command_issued": "host cname add foo fubar",
     "ok": [
       "Added CNAME fubar.example.org for foo.example.org."
     ],
@@ -31279,10 +31279,10 @@
     "time": null
   },
   {
-    "command": "network remove 2001:db8::/64 -f",
+    "command": "network delete 2001:db8::/64 -f",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network remove 2001:db8::/64 -f",
+    "command_issued": "network delete 2001:db8::/64 -f",
     "ok": [
       "Removed network 2001:db8::/64"
     ],
@@ -31480,10 +31480,10 @@
     "time": null
   },
   {
-    "command": "label set_description mylabel 'This is the new description'",
+    "command": "label description set mylabel 'This is the new description'",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "label set_description mylabel 'This is the new description'",
+    "command_issued": "label description set mylabel 'This is the new description'",
     "ok": [
       "Set description for label \"mylabel\" to \"This is the new description\""
     ],
@@ -31522,10 +31522,10 @@
     "time": null
   },
   {
-    "command": "label remove mylabel",
+    "command": "label delete mylabel",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "label remove mylabel",
+    "command_issued": "label delete mylabel",
     "ok": [
       "Removed label \"mylabel\""
     ],
@@ -31562,10 +31562,10 @@
     "time": null
   },
   {
-    "command": "label add postit 'A label again'",
+    "command": "label create postit 'A label again'",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "label add postit 'A label again'",
+    "command_issued": "label create postit 'A label again'",
     "ok": [
       "Added label \"postit\""
     ],
@@ -31592,10 +31592,10 @@
     "time": null
   },
   {
-    "command": "policy role_create myrole 'This is the description'",
+    "command": "policy role create myrole 'This is the description'",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy role_create myrole 'This is the description'",
+    "command_issued": "policy role create myrole 'This is the description'",
     "ok": [
       "Created new role 'myrole'"
     ],
@@ -31640,10 +31640,10 @@
     "time": null
   },
   {
-    "command": "policy label_add postit myrole",
+    "command": "policy role label add postit myrole",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy label_add postit myrole",
+    "command_issued": "policy role label add postit myrole",
     "ok": [
       "Added the label 'postit' to the role 'myrole'."
     ],
@@ -31698,10 +31698,10 @@
     "time": null
   },
   {
-    "command": "policy list_roles *",
+    "command": "policy role list *",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy list_roles *",
+    "command_issued": "policy role list *",
     "ok": [],
     "warning": [],
     "error": [],
@@ -31876,10 +31876,10 @@
     "time": null
   },
   {
-    "command": "policy label_remove postit myrole",
+    "command": "policy role label remove postit myrole",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy label_remove postit myrole",
+    "command_issued": "policy role label remove postit myrole",
     "ok": [
       "Removed the label 'postit' from the role 'myrole'."
     ],
@@ -31899,10 +31899,10 @@
     "time": null
   },
   {
-    "command": "policy role_delete myrole",
+    "command": "policy role delete myrole",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "policy role_delete myrole",
+    "command_issued": "policy role delete myrole",
     "ok": [
       "Deleted role 'myrole'"
     ],
@@ -31934,10 +31934,10 @@
     "time": null
   },
   {
-    "command": "permission network_add 192.168.0.0/16 mygroup .*",
+    "command": "permission network add 192.168.0.0/16 mygroup .*",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission network_add 192.168.0.0/16 mygroup .*",
+    "command_issued": "permission network add 192.168.0.0/16 mygroup .*",
     "ok": [
       "Added permission to 192.168.0.0/16"
     ],
@@ -31979,10 +31979,10 @@
     "time": null
   },
   {
-    "command": "permission label_add 192.168.0.0/16 mygroup .* postit",
+    "command": "permission label add 192.168.0.0/16 mygroup .* postit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission label_add 192.168.0.0/16 mygroup .* postit",
+    "command_issued": "permission label add 192.168.0.0/16 mygroup .* postit",
     "ok": [
       "Added the label 'postit' to the permission."
     ],
@@ -32177,10 +32177,10 @@
     "time": null
   },
   {
-    "command": "permission label_remove 192.168.0.0/16 mygroup .* postit",
+    "command": "permission label remove 192.168.0.0/16 mygroup .* postit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission label_remove 192.168.0.0/16 mygroup .* postit",
+    "command_issued": "permission label remove 192.168.0.0/16 mygroup .* postit",
     "ok": [
       "Removed the label 'postit' from the permission."
     ],
@@ -32279,10 +32279,10 @@
     "time": null
   },
   {
-    "command": "permission network_remove 192.168.0.0/16 mygroup .*",
+    "command": "permission network remove 192.168.0.0/16 mygroup .*",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "permission network_remove 192.168.0.0/16 mygroup .*",
+    "command_issued": "permission network remove 192.168.0.0/16 mygroup .*",
     "ok": [
       "Removed permission for 192.168.0.0/16"
     ],
@@ -32321,10 +32321,10 @@
     "time": null
   },
   {
-    "command": "label remove postit",
+    "command": "label delete postit",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "label remove postit",
+    "command_issued": "label delete postit",
     "ok": [
       "Removed label \"postit\""
     ],
@@ -32414,10 +32414,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_create foo \"Foo attribute\"",
+    "command": "network policy attribute create foo \"Foo attribute\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_create foo \"Foo attribute\"",
+    "command_issued": "network policy attribute create foo \"Foo attribute\"",
     "ok": [
       "Created network policy attribute 'foo'"
     ],
@@ -32456,10 +32456,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_create bar \"Bar attribute\"",
+    "command": "network policy attribute create bar \"Bar attribute\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_create bar \"Bar attribute\"",
+    "command_issued": "network policy attribute create bar \"Bar attribute\"",
     "ok": [
       "Created network policy attribute 'bar'"
     ],
@@ -32498,10 +32498,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_create baz \"Baz attribute\"",
+    "command": "network policy attribute create baz \"Baz attribute\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_create baz \"Baz attribute\"",
+    "command_issued": "network policy attribute create baz \"Baz attribute\"",
     "ok": [
       "Created network policy attribute 'baz'"
     ],
@@ -32540,10 +32540,10 @@
     "time": null
   },
   {
-    "command": "network policy_create SecurePolicy \"Secure policy for a network\" -attribute foo -attribute bar",
+    "command": "network policy create SecurePolicy \"Secure policy for a network\" -attribute foo -attribute bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_create SecurePolicy \"Secure policy for a network\" -attribute foo -attribute bar",
+    "command_issued": "network policy create SecurePolicy \"Secure policy for a network\" -attribute foo -attribute bar",
     "ok": [
       "Created network policy 'securepolicy'"
     ],
@@ -32641,10 +32641,10 @@
     "time": null
   },
   {
-    "command": "network policy_create Autoconfigure \"Automatic host configuration\" -attribute baz",
+    "command": "network policy create Autoconfigure \"Automatic host configuration\" -attribute baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_create Autoconfigure \"Automatic host configuration\" -attribute baz",
+    "command_issued": "network policy create Autoconfigure \"Automatic host configuration\" -attribute baz",
     "ok": [
       "Created network policy 'autoconfigure'"
     ],
@@ -32715,10 +32715,10 @@
     "time": null
   },
   {
-    "command": "network policy_create NoICMP \"ICMP disallowed\"",
+    "command": "network policy create NoICMP \"ICMP disallowed\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_create NoICMP \"ICMP disallowed\" # no attributes",
+    "command_issued": "network policy create NoICMP \"ICMP disallowed\" # no attributes",
     "ok": [
       "Created network policy 'noicmp'"
     ],
@@ -32760,10 +32760,10 @@
     "time": null
   },
   {
-    "command": "network policy_list",
+    "command": "network policy list",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_list",
+    "command_issued": "network policy list",
     "ok": [],
     "warning": [],
     "error": [],
@@ -32881,10 +32881,10 @@
     "time": null
   },
   {
-    "command": "network policy_info SecurePolicy",
+    "command": "network policy info SecurePolicy",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_info SecurePolicy",
+    "command_issued": "network policy info SecurePolicy",
     "ok": [],
     "warning": [],
     "error": [],
@@ -32932,10 +32932,10 @@
     "time": null
   },
   {
-    "command": "network policy_info Autoconfigure",
+    "command": "network policy info Autoconfigure",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_info Autoconfigure",
+    "command_issued": "network policy info Autoconfigure",
     "ok": [],
     "warning": [],
     "error": [],
@@ -32978,10 +32978,10 @@
     "time": null
   },
   {
-    "command": "network policy_add 10.0.2.0/28 SecurePolicy",
+    "command": "network policy add 10.0.2.0/28 SecurePolicy",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_add 10.0.2.0/28 SecurePolicy",
+    "command_issued": "network policy add 10.0.2.0/28 SecurePolicy",
     "ok": [
       "Added network policy 'securepolicy' to 10.0.2.0/28"
     ],
@@ -33023,10 +33023,10 @@
     "time": null
   },
   {
-    "command": "network policy_add 10.0.2.0/28 Autoconfigure",
+    "command": "network policy add 10.0.2.0/28 Autoconfigure",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_add 10.0.2.0/28 Autoconfigure # requires force",
+    "command_issued": "network policy add 10.0.2.0/28 Autoconfigure # requires force",
     "ok": [],
     "warning": [
       "Network 10.0.2.0/28 already has the policy 'securepolicy'. Must force."
@@ -33102,10 +33102,10 @@
     "time": null
   },
   {
-    "command": "network policy_add 10.0.2.0/28 Autoconfigure -force",
+    "command": "network policy add 10.0.2.0/28 Autoconfigure -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_add 10.0.2.0/28 Autoconfigure -force",
+    "command_issued": "network policy add 10.0.2.0/28 Autoconfigure -force",
     "ok": [
       "Added network policy 'autoconfigure' to 10.0.2.0/28"
     ],
@@ -33125,10 +33125,10 @@
     "time": null
   },
   {
-    "command": "network set_max_communities 10.0.2.0/28 5",
+    "command": "network max_communities set 10.0.2.0/28 5",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network set_max_communities 10.0.2.0/28 5",
+    "command_issued": "network max_communities set 10.0.2.0/28 5",
     "ok": [
       "Set max communities to 5 for 10.0.2.0/28"
     ],
@@ -33277,10 +33277,10 @@
     "time": null
   },
   {
-    "command": "network unset_max_communities 10.0.2.0/28",
+    "command": "network max_communities unset 10.0.2.0/28",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network unset_max_communities 10.0.2.0/28",
+    "command_issued": "network max_communities unset 10.0.2.0/28",
     "ok": [
       "Unset max communities for 10.0.2.0/28"
     ],
@@ -33394,10 +33394,10 @@
     "time": null
   },
   {
-    "command": "network policy_delete Autoconfigure",
+    "command": "network policy delete Autoconfigure",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_delete Autoconfigure # requires force",
+    "command_issued": "network policy delete Autoconfigure # requires force",
     "ok": [],
     "warning": [
       "Policy 'autoconfigure' is assigned to the following networks: '10.0.2.0/28'. Must force."
@@ -33476,10 +33476,10 @@
     "time": null
   },
   {
-    "command": "network policy_delete Autoconfigure -force",
+    "command": "network policy delete Autoconfigure -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_delete Autoconfigure -force",
+    "command_issued": "network policy delete Autoconfigure -force",
     "ok": [
       "Deleted network policy 'Autoconfigure'"
     ],
@@ -33579,10 +33579,10 @@
     "time": null
   },
   {
-    "command": "network policy_list",
+    "command": "network policy list",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_list",
+    "command_issued": "network policy list",
     "ok": [],
     "warning": [],
     "error": [],
@@ -33668,10 +33668,10 @@
     "time": null
   },
   {
-    "command": "network policy_add 10.0.2.0/28 SecurePolicy",
+    "command": "network policy add 10.0.2.0/28 SecurePolicy",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_add 10.0.2.0/28 SecurePolicy",
+    "command_issued": "network policy add 10.0.2.0/28 SecurePolicy",
     "ok": [
       "Added network policy 'securepolicy' to 10.0.2.0/28"
     ],
@@ -33721,10 +33721,10 @@
     "time": null
   },
   {
-    "command": "network policy_rename SecurePolicy InsecurePolicy",
+    "command": "network policy rename SecurePolicy InsecurePolicy",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_rename SecurePolicy InsecurePolicy",
+    "command_issued": "network policy rename SecurePolicy InsecurePolicy",
     "ok": [
       "Renamed network policy 'SecurePolicy' to 'InsecurePolicy'"
     ],
@@ -33791,10 +33791,10 @@
     "time": null
   },
   {
-    "command": "network policy_list",
+    "command": "network policy list",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_list",
+    "command_issued": "network policy list",
     "ok": [],
     "warning": [],
     "error": [],
@@ -34013,10 +34013,10 @@
     "time": null
   },
   {
-    "command": "network policy_set_description InsecurePolicy \"Insecure policy for a network\"",
+    "command": "network policy description set InsecurePolicy \"Insecure policy for a network\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_set_description InsecurePolicy \"Insecure policy for a network\"",
+    "command_issued": "network policy description set InsecurePolicy \"Insecure policy for a network\"",
     "ok": [
       "Set new description for network policy 'InsecurePolicy'"
     ],
@@ -34083,10 +34083,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_add InsecurePolicy baz",
+    "command": "network policy attribute add InsecurePolicy baz",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_add InsecurePolicy baz",
+    "command_issued": "network policy attribute add InsecurePolicy baz",
     "ok": [
       "Added attribute 'baz' to policy 'insecurepolicy'"
     ],
@@ -34189,10 +34189,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_set_description baz \"Baz attribute (new)\"",
+    "command": "network policy attribute description set baz \"Baz attribute (new)\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_set_description baz \"Baz attribute (new)\"",
+    "command_issued": "network policy attribute description set baz \"Baz attribute (new)\"",
     "ok": [
       "Set new description for network policy attribute 'baz'"
     ],
@@ -34237,10 +34237,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_list",
+    "command": "network policy attribute list",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_list",
+    "command_issued": "network policy attribute list",
     "ok": [],
     "warning": [],
     "error": [],
@@ -34292,10 +34292,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_remove InsecurePolicy foo",
+    "command": "network policy attribute remove InsecurePolicy foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_remove InsecurePolicy foo",
+    "command_issued": "network policy attribute remove InsecurePolicy foo",
     "ok": [
       "Removed attribute 'foo' from policy 'insecurepolicy'"
     ],
@@ -34394,10 +34394,10 @@
     "time": null
   },
   {
-    "command": "network policy_info InsecurePolicy",
+    "command": "network policy info InsecurePolicy",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_info InsecurePolicy",
+    "command_issued": "network policy info InsecurePolicy",
     "ok": [],
     "warning": [],
     "error": [],
@@ -34492,10 +34492,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_delete bar",
+    "command": "network policy attribute delete bar",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_delete bar # requires force (in use)",
+    "command_issued": "network policy attribute delete bar # requires force (in use)",
     "ok": [],
     "warning": [
       "Attribute 'bar' is used by the following policies: 'insecurepolicy'. Must force."
@@ -34556,10 +34556,10 @@
     "time": null
   },
   {
-    "command": "network policy_attribute_delete bar -force",
+    "command": "network policy attribute delete bar -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_attribute_delete bar -force",
+    "command_issued": "network policy attribute delete bar -force",
     "ok": [
       "Deleted network policy attribute 'bar'"
     ],
@@ -34860,10 +34860,10 @@
     "time": null
   },
   {
-    "command": "network community_create 10.0.2.0/28 guests \"Guest hosts.\"",
+    "command": "network community create 10.0.2.0/28 guests \"Guest hosts.\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_create 10.0.2.0/28 guests \"Guest hosts.\"",
+    "command_issued": "network community create 10.0.2.0/28 guests \"Guest hosts.\"",
     "ok": [
       "Created community 'guests' for network 10.0.2.0/28"
     ],
@@ -34928,10 +34928,10 @@
     "time": null
   },
   {
-    "command": "network community_create 10.0.2.0/28 lab \"Lab hosts.\"",
+    "command": "network community create 10.0.2.0/28 lab \"Lab hosts.\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_create 10.0.2.0/28 lab \"Lab hosts.\"",
+    "command_issued": "network community create 10.0.2.0/28 lab \"Lab hosts.\"",
     "ok": [
       "Created community 'lab' for network 10.0.2.0/28"
     ],
@@ -35007,10 +35007,10 @@
     "time": null
   },
   {
-    "command": "network community_list 10.0.2.0/28",
+    "command": "network community list 10.0.2.0/28",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_list 10.0.2.0/28",
+    "command_issued": "network community list 10.0.2.0/28",
     "ok": [],
     "warning": [],
     "error": [],
@@ -35090,10 +35090,10 @@
     "time": null
   },
   {
-    "command": "network community_host_add tinyhost guests",
+    "command": "network community host add tinyhost guests",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_host_add tinyhost guests",
+    "command_issued": "network community host add tinyhost guests",
     "ok": [
       "Added host 'tinyhost.example.org' to community 'guests'"
     ],
@@ -35451,10 +35451,10 @@
     "time": null
   },
   {
-    "command": "network community_host_add tinyhost lab",
+    "command": "network community host add tinyhost lab",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_host_add tinyhost lab",
+    "command_issued": "network community host add tinyhost lab",
     "ok": [
       "Added host 'tinyhost.example.org' to community 'lab'"
     ],
@@ -35706,10 +35706,10 @@
     "time": null
   },
   {
-    "command": "network community_info 10.0.2.0/28 guests",
+    "command": "network community info 10.0.2.0/28 guests",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_info 10.0.2.0/28 guests",
+    "command_issued": "network community info 10.0.2.0/28 guests",
     "ok": [],
     "warning": [],
     "error": [],
@@ -35749,10 +35749,10 @@
     "time": null
   },
   {
-    "command": "network community_info 10.0.2.0/28 lab",
+    "command": "network community info 10.0.2.0/28 lab",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_info 10.0.2.0/28 lab",
+    "command_issued": "network community info 10.0.2.0/28 lab",
     "ok": [],
     "warning": [],
     "error": [],
@@ -35795,10 +35795,10 @@
     "time": null
   },
   {
-    "command": "network policy_create CustomPattern \"Custom community mapping template pattern\" -pattern \"custom\"",
+    "command": "network policy create CustomPattern \"Custom community mapping template pattern\" -pattern \"custom\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_create CustomPattern \"Custom community mapping template pattern\" -pattern \"custom\" # no attributes",
+    "command_issued": "network policy create CustomPattern \"Custom community mapping template pattern\" -pattern \"custom\" # no attributes",
     "ok": [
       "Created network policy 'custompattern'"
     ],
@@ -35975,10 +35975,10 @@
     "time": null
   },
   {
-    "command": "network policy_info CustomPattern",
+    "command": "network policy info CustomPattern",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_info CustomPattern",
+    "command_issued": "network policy info CustomPattern",
     "ok": [],
     "warning": [],
     "error": [],
@@ -36053,10 +36053,10 @@
     "time": null
   },
   {
-    "command": "network community_create 10.0.3.0/24 foo \"Foo community\"",
+    "command": "network community create 10.0.3.0/24 foo \"Foo community\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_create 10.0.3.0/24 foo \"Foo community\"",
+    "command_issued": "network community create 10.0.3.0/24 foo \"Foo community\"",
     "ok": [
       "Created community 'foo' for network 10.0.3.0/24"
     ],
@@ -36116,10 +36116,10 @@
     "time": null
   },
   {
-    "command": "network community_info 10.0.3.0/24 foo",
+    "command": "network community info 10.0.3.0/24 foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_info 10.0.3.0/24 foo",
+    "command_issued": "network community info 10.0.3.0/24 foo",
     "ok": [],
     "warning": [],
     "error": [],
@@ -36159,10 +36159,10 @@
     "time": null
   },
   {
-    "command": "network policy_set_pattern CustomPattern \"newpattern\"",
+    "command": "network policy pattern set CustomPattern \"newpattern\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_set_pattern CustomPattern \"newpattern\"",
+    "command_issued": "network policy pattern set CustomPattern \"newpattern\"",
     "ok": [
       "Set new community mapping template pattern for network policy 'CustomPattern'"
     ],
@@ -36211,10 +36211,10 @@
     "time": null
   },
   {
-    "command": "network community_info 10.0.3.0/24 foo",
+    "command": "network community info 10.0.3.0/24 foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_info 10.0.3.0/24 foo",
+    "command_issued": "network community info 10.0.3.0/24 foo",
     "ok": [],
     "warning": [],
     "error": [],
@@ -36254,10 +36254,10 @@
     "time": null
   },
   {
-    "command": "network policy_unset_pattern CustomPattern",
+    "command": "network policy pattern unset CustomPattern",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_unset_pattern CustomPattern",
+    "command_issued": "network policy pattern unset CustomPattern",
     "ok": [
       "Unset community mapping template pattern for network policy 'CustomPattern'"
     ],
@@ -36306,10 +36306,10 @@
     "time": null
   },
   {
-    "command": "network community_info 10.0.3.0/24 foo",
+    "command": "network community info 10.0.3.0/24 foo",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_info 10.0.3.0/24 foo",
+    "command_issued": "network community info 10.0.3.0/24 foo",
     "ok": [],
     "warning": [],
     "error": [],
@@ -36417,10 +36417,10 @@
     "time": null
   },
   {
-    "command": "network policy_delete CustomPattern",
+    "command": "network policy delete CustomPattern",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network policy_delete CustomPattern",
+    "command_issued": "network policy delete CustomPattern",
     "ok": [
       "Deleted network policy 'CustomPattern'"
     ],
@@ -36471,10 +36471,10 @@
     "time": null
   },
   {
-    "command": "network community_rename 10.0.2.0/28 lab labequipment",
+    "command": "network community rename 10.0.2.0/28 lab labequipment",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_rename 10.0.2.0/28 lab labequipment",
+    "command_issued": "network community rename 10.0.2.0/28 lab labequipment",
     "ok": [
       "Renamed community 'lab' to 'labequipment'"
     ],
@@ -36531,10 +36531,10 @@
     "time": null
   },
   {
-    "command": "network community_set_description 10.0.2.0/28 labequipment \"Lab equipment (expensive)\"",
+    "command": "network community description set 10.0.2.0/28 labequipment \"Lab equipment (expensive)\"",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_set_description 10.0.2.0/28 labequipment \"Lab equipment (expensive)\"",
+    "command_issued": "network community description set 10.0.2.0/28 labequipment \"Lab equipment (expensive)\"",
     "ok": [
       "Set new description for community 'labequipment'"
     ],
@@ -36591,10 +36591,10 @@
     "time": null
   },
   {
-    "command": "network community_info 10.0.2.0/28 labequipment",
+    "command": "network community info 10.0.2.0/28 labequipment",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_info 10.0.2.0/28 labequipment",
+    "command_issued": "network community info 10.0.2.0/28 labequipment",
     "ok": [],
     "warning": [],
     "error": [],
@@ -36895,10 +36895,10 @@
     "time": null
   },
   {
-    "command": "network community_host_add tinierhost guests",
+    "command": "network community host add tinierhost guests",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_host_add tinierhost guests",
+    "command_issued": "network community host add tinierhost guests",
     "ok": [],
     "warning": [],
     "error": [
@@ -37003,10 +37003,10 @@
     "time": null
   },
   {
-    "command": "network community_list 10.0.2.0/28 -hosts",
+    "command": "network community list 10.0.2.0/28 -hosts",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_list 10.0.2.0/28 -hosts",
+    "command_issued": "network community list 10.0.2.0/28 -hosts",
     "ok": [],
     "warning": [],
     "error": [],
@@ -37453,10 +37453,10 @@
     "time": null
   },
   {
-    "command": "network community_host_add mediumhost labequipment",
+    "command": "network community host add mediumhost labequipment",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_host_add mediumhost labequipment # fails, community not found in network",
+    "command_issued": "network community host add mediumhost labequipment # fails, community not found in network",
     "ok": [],
     "warning": [
       "Community 'labequipment' not found."
@@ -37545,10 +37545,10 @@
     "time": null
   },
   {
-    "command": "network community_delete 10.0.2.0/28 labequipment",
+    "command": "network community delete 10.0.2.0/28 labequipment",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_delete 10.0.2.0/28 labequipment # fails",
+    "command_issued": "network community delete 10.0.2.0/28 labequipment # fails",
     "ok": [],
     "warning": [
       "Community 'labequipment' has hosts. Must force."
@@ -37659,10 +37659,10 @@
     "time": null
   },
   {
-    "command": "network community_host_remove tinyhost labequipment",
+    "command": "network community host remove tinyhost labequipment",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_host_remove tinyhost labequipment",
+    "command_issued": "network community host remove tinyhost labequipment",
     "ok": [
       "Removed host 'tinyhost.example.org' (IP: 10.0.2.4) from community 'labequipment'"
     ],
@@ -37749,10 +37749,10 @@
     "time": null
   },
   {
-    "command": "network community_delete 10.0.2.0/28 labequipment",
+    "command": "network community delete 10.0.2.0/28 labequipment",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_delete 10.0.2.0/28 labequipment",
+    "command_issued": "network community delete 10.0.2.0/28 labequipment",
     "ok": [
       "Deleted community 'labequipment'"
     ],
@@ -37805,10 +37805,10 @@
     "time": null
   },
   {
-    "command": "network community_delete 10.0.2.0/28 guests",
+    "command": "network community delete 10.0.2.0/28 guests",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_delete 10.0.2.0/28 guests # fails",
+    "command_issued": "network community delete 10.0.2.0/28 guests # fails",
     "ok": [
       "Deleted community 'guests'"
     ],
@@ -37861,10 +37861,10 @@
     "time": null
   },
   {
-    "command": "network community_delete 10.0.2.0/28 guests -force",
+    "command": "network community delete 10.0.2.0/28 guests -force",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "network community_delete 10.0.2.0/28 guests -force",
+    "command_issued": "network community delete 10.0.2.0/28 guests -force",
     "ok": [],
     "warning": [
       "Community 'guests' not found."
@@ -37888,10 +37888,10 @@
     "time": null
   },
   {
-    "command": "host remove tinyhost",
+    "command": "host delete tinyhost",
     "command_filter": null,
     "command_filter_negate": false,
-    "command_issued": "host remove tinyhost",
+    "command_issued": "host delete tinyhost",
     "ok": [
       "removed tinyhost.example.org"
     ],

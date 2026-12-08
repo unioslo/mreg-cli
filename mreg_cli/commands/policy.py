@@ -26,6 +26,15 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 command_registry = CommandRegistry()
+atom = command_registry.group("atom", "Manage policy atoms.", "Manage policy atoms")
+role = command_registry.group("role", "Manage policy roles.", "Manage policy roles")
+role_atom = role.group("atom", "Manage atoms in a role.", "Manage role atoms")
+role_host = role.group("host", "Manage hosts in a role.", "Manage role hosts")
+role_label = role.group("label", "Manage labels on a role.", "Manage role labels")
+host = command_registry.group("host", "Manage host policies.", "Manage host policies")
+description = command_registry.group(
+    "description", "Manage policy description.", "Manage policy description"
+)
 
 
 class PolicyCommands(BaseCommand):
@@ -38,8 +47,9 @@ class PolicyCommands(BaseCommand):
         )
 
 
-@command_registry.register_command(
-    prog="atom_create",
+@atom.register_command(
+    prog="create",
+    aliases=["policy atom_create"],
     description="Create a new atom",
     short_desc="Create a new atom",
     flags=[
@@ -68,8 +78,9 @@ def atom_create(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Created new atom {atom.name}")
 
 
-@command_registry.register_command(
-    prog="atom_delete",
+@atom.register_command(
+    prog="delete",
+    aliases=["policy atom_delete"],
     description="Delete an atom",
     short_desc="Delete an atom",
     flags=[
@@ -89,8 +100,9 @@ def atom_delete(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Deleted atom {name}")
 
 
-@command_registry.register_command(
-    prog="role_create",
+@role.register_command(
+    prog="create",
+    aliases=["policy role_create"],
     description="Create a new role",
     short_desc="Create a new role",
     flags=[
@@ -114,8 +126,9 @@ def role_create(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Created new role {role.name!r}")
 
 
-@command_registry.register_command(
-    prog="role_delete",
+@role.register_command(
+    prog="delete",
+    aliases=["policy role_delete"],
     description="Delete a role",
     short_desc="Delete a role",
     flags=[
@@ -135,8 +148,9 @@ def role_delete(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Deleted role {name!r}")
 
 
-@command_registry.register_command(
-    prog="add_atom",
+@role_atom.register_command(
+    prog="add",
+    aliases=["policy add_atom"],
     description="Make an atom member of a role",
     short_desc="Make an atom member of a role",
     flags=[
@@ -158,8 +172,9 @@ def add_atom(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added atom {atom_name!r} to role {role_name!r}")
 
 
-@command_registry.register_command(
-    prog="remove_atom",
+@role_atom.register_command(
+    prog="remove",
+    aliases=["policy remove_atom"],
     description="Remove an atom member from a role",
     short_desc="Remove an atom member from a role",
     flags=[
@@ -201,8 +216,9 @@ def info(args: argparse.Namespace) -> None:
         output_host_policy(role_or_atom)
 
 
-@command_registry.register_command(
-    prog="list_atoms",
+@atom.register_command(
+    prog="list",
+    aliases=["policy list_atoms"],
     description="List all atoms by given filters",
     short_desc="List all atoms by given filters",
     flags=[
@@ -228,8 +244,9 @@ def list_atoms(args: argparse.Namespace) -> None:
         OutputManager().add_line("No match")
 
 
-@command_registry.register_command(
-    prog="list_roles",
+@role.register_command(
+    prog="list",
+    aliases=["policy list_roles"],
     description="List all roles by given filters",
     short_desc="List all roles by given filters",
     flags=[
@@ -255,8 +272,9 @@ def list_roles(args: argparse.Namespace) -> None:
     output_roles_table(roles)
 
 
-@command_registry.register_command(
-    prog="list_hosts",
+@role_host.register_command(
+    prog="list",
+    aliases=["policy list_hosts"],
     description="List hosts which use the given role",
     short_desc="List hosts which use the given role",
     flags=[
@@ -289,8 +307,9 @@ def list_hosts(args: argparse.Namespace) -> None:
     output_role_hosts(role, exclude_roles=exclude_roles)
 
 
-@command_registry.register_command(
-    prog="list_members",
+@role_atom.register_command(
+    prog="list",
+    aliases=["policy list_members"],
     description="List all members of a role",
     short_desc="List role members",
     flags=[
@@ -309,8 +328,9 @@ def list_members(args: argparse.Namespace) -> None:
     output_role_atoms(role)
 
 
-@command_registry.register_command(
-    prog="host_add",
+@role_host.register_command(
+    prog="add",
+    aliases=["policy host_add"],
     description="Add host(s) to role",
     short_desc="Add host(s) to role",
     flags=[
@@ -345,8 +365,9 @@ def host_add(args: argparse.Namespace) -> None:
                 handle_exception(e)
 
 
-@command_registry.register_command(
-    prog="host_copy",
+@host.register_command(
+    prog="copy",
+    aliases=["policy host_copy"],
     description="Copy roles from one host to another",
     short_desc="Copy roles between hosts",
     flags=[
@@ -379,8 +400,9 @@ def host_copy(args: argparse.Namespace) -> None:
             OutputManager().add_line(f"    + {role.name}")
 
 
-@command_registry.register_command(
-    prog="host_list",
+@host.register_command(
+    prog="list",
+    aliases=["policy host_list"],
     description="List roles for host(s)",
     short_desc="List roles for host(s)",
     flags=[
@@ -400,8 +422,9 @@ def host_list(args: argparse.Namespace) -> None:
         output_host_roles(host)
 
 
-@command_registry.register_command(
-    prog="host_remove",
+@role_host.register_command(
+    prog="remove",
+    aliases=["policy host_remove"],
     description="Remove host(s) from role",
     short_desc="Remove host(s) from role",
     flags=[
@@ -459,8 +482,9 @@ def rename(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Renamed {oldname!r} to {newname!r}")
 
 
-@command_registry.register_command(
-    prog="set_description",
+@description.register_command(
+    prog="set",
+    aliases=["policy set_description"],
     description="Set description for an atom or role",
     short_desc="Set description for an atom or role",
     flags=[
@@ -485,8 +509,9 @@ def set_description(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"updated description to {description!r} for {name!r}")
 
 
-@command_registry.register_command(
-    prog="label_add",
+@role_label.register_command(
+    prog="add",
+    aliases=["policy label_add"],
     description="Add a label to a role",
     short_desc="Add label",
     flags=[
@@ -508,8 +533,9 @@ def add_label_to_role(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added the label {label_name!r} to the role {role_name!r}.")
 
 
-@command_registry.register_command(
-    prog="label_remove",
+@role_label.register_command(
+    prog="remove",
+    aliases=["policy label_remove"],
     description="Remove a label from a role",
     short_desc="Remove label",
     flags=[
@@ -531,8 +557,9 @@ def remove_label_from_role(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed the label {label_name!r} from the role {role_name!r}.")
 
 
-@command_registry.register_command(
-    prog="atom_history",
+@atom.register_command(
+    prog="history",
+    aliases=["policy atom_history"],
     description="Show history for atom name",
     short_desc="Show history for atom name",
     flags=[
@@ -548,8 +575,9 @@ def atom_history(args: argparse.Namespace) -> None:
     output_atom_history(name)
 
 
-@command_registry.register_command(
-    prog="role_history",
+@role.register_command(
+    prog="history",
+    aliases=["policy role_history"],
     description="Show history for role name",
     short_desc="Show history for role name",
     flags=[

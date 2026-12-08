@@ -1,40 +1,37 @@
 """Resource record related subcommands for the host command.
 
 Commands implemented:
-    - hinfo_add
-    - hinfo_remove
-    - hinfo_show
-    - loc_add
-    - loc_remove
-    - loc_show
-    - mx_add
-    - mx_remove
-    - mx_show
-    - naptr_add
-    - naptr_remove
-    - naptr_show
-    - ptr_change
-    - ptr_remove
-    - ptr_add
-    - ptr_show
-    - srv_add
-    - srv_remove
-    - srv_show
-    - mx_add
-    - mx_remove
-    - mx_show
-    - txt_add
-    - txt_remove
-    - txt_show
-    - sshfp_add
-    - sshfp_remove
-    - sshfp_show
-    - ttl_set
-    - ttl_show
-    - cname_add
-    - cname_remove
-    - cname_replace
-    - cname_show
+    - hinfo add
+    - hinfo remove
+    - hinfo show
+    - loc add
+    - loc remove
+    - loc show
+    - mx add
+    - mx remove
+    - mx show
+    - naptr add
+    - naptr remove
+    - naptr show
+    - ptr change
+    - ptr remove
+    - ptr add
+    - ptr show
+    - srv add
+    - srv remove
+    - srv show
+    - txt add
+    - txt remove
+    - txt show
+    - sshfp add
+    - sshfp remove
+    - sshfp show
+    - ttl set
+    - ttl show
+    - cname add
+    - cname remove
+    - cname replace
+    - cname show
 """
 
 from __future__ import annotations
@@ -44,7 +41,7 @@ import argparse
 from mreg_api.models import NAPTR, NetworkOrIP, Srv
 
 from mreg_cli.client import get_client
-from mreg_cli.commands.host import registry as command_registry
+from mreg_cli.commands.host import hinfo, loc, mx, naptr, ptr, srv, sshfp, ttl, txt
 from mreg_cli.exceptions import (
     DeleteError,
     EntityAlreadyExists,
@@ -68,8 +65,9 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 
-@command_registry.register_command(
-    prog="hinfo_add",
+@hinfo.register_command(
+    prog="add",
+    aliases=["host hinfo_add"],
     description="Add HINFO for host. If NAME is an alias the cname host is updated.",
     short_desc="Set HINFO.",
     flags=[
@@ -98,8 +96,9 @@ def hinfo_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added HINFO record for {host.name}.")
 
 
-@command_registry.register_command(
-    prog="hinfo_remove",
+@hinfo.register_command(
+    prog="remove",
+    aliases=["host hinfo_remove"],
     description="Remove hinfo for host. If NAME is an alias the cname host is updated.",
     short_desc="Remove HINFO.",
     flags=[
@@ -126,8 +125,9 @@ def hinfo_remove(args: argparse.Namespace) -> None:
         raise DeleteError(f"Failed to remove HINFO for {host}")
 
 
-@command_registry.register_command(
-    prog="hinfo_show",
+@hinfo.register_command(
+    prog="show",
+    aliases=["host hinfo_show"],
     description="Show hinfo for host. If NAME is an alias the cname hosts hinfo is shown.",
     short_desc="Show HINFO.",
     flags=[
@@ -153,8 +153,9 @@ def hinfo_show(args: argparse.Namespace) -> None:
         OutputManager().add_line(f"No hinfo for {host.name}")
 
 
-@command_registry.register_command(
-    prog="loc_remove",
+@loc.register_command(
+    prog="remove",
+    aliases=["host loc_remove"],
     description="Remove location from host. If NAME is an alias the cname host is updated.",
     short_desc="Remove LOC record.",
     flags=[
@@ -181,8 +182,9 @@ def loc_remove(args: argparse.Namespace) -> None:
         raise DeleteError(f"Failed to remove LOC for {host}")
 
 
-@command_registry.register_command(
-    prog="loc_add",
+@loc.register_command(
+    prog="add",
+    aliases=["host loc_add"],
     description="Set location of host. If NAME is an alias the cname host is updated.",
     short_desc="Set LOC record.",
     flags=[
@@ -210,8 +212,9 @@ def loc_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added LOC record for {host.name}.")
 
 
-@command_registry.register_command(
-    prog="loc_show",
+@loc.register_command(
+    prog="show",
+    aliases=["host loc_show"],
     description="Show location of host. If NAME is an alias the cname hosts LOC is shown.",
     short_desc="Show LOC record.",
     flags=[
@@ -233,8 +236,9 @@ def loc_show(args: argparse.Namespace) -> None:
     output_location(host.loc)
 
 
-@command_registry.register_command(
-    prog="mx_add",
+@mx.register_command(
+    prog="add",
+    aliases=["host mx_add"],
     description="Add a MX record to host.",
     short_desc="Add MX record.",
     flags=[
@@ -261,8 +265,9 @@ def mx_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added MX record to {host.name}.")
 
 
-@command_registry.register_command(
-    prog="mx_remove",
+@mx.register_command(
+    prog="remove",
+    aliases=["host mx_remove"],
     description="Remove MX record for host.",
     short_desc="Remove MX record.",
     flags=[
@@ -289,8 +294,9 @@ def mx_remove(args: argparse.Namespace) -> None:
     )
 
 
-@command_registry.register_command(
-    prog="mx_show",
+@mx.register_command(
+    prog="show",
+    aliases=["host mx_show"],
     description="Show all MX records for host.",
     short_desc="Show MX records.",
     flags=[
@@ -307,8 +313,9 @@ def mx_show(args: argparse.Namespace) -> None:
     output_mxs(host.mxs)
 
 
-@command_registry.register_command(
-    prog="naptr_add",
+@naptr.register_command(
+    prog="add",
+    aliases=["host naptr_add"],
     description="Add a NAPTR record to host.",
     short_desc="Add NAPTR record.",
     flags=[
@@ -402,8 +409,9 @@ def filter_naptrs(
     ]
 
 
-@command_registry.register_command(
-    prog="naptr_remove",
+@naptr.register_command(
+    prog="remove",
+    aliases=["host naptr_remove"],
     description="Remove matching NAPTR records from a host.",
     short_desc="Remove NAPTR record.",
     flags=[
@@ -467,16 +475,17 @@ def naptr_remove(args: argparse.Namespace) -> None:
     # This should ideally be done in a transaction, but the API doesn't support it.
     # Right now we may end up in a situation where some records are deleted and some are not.
     # Best-effort lets us delete as many as possible at the very least.
-    for naptr in to_delete:
+    for record in to_delete:
         try:
-            client.naptr.delete(naptr)
+            client.naptr.delete(record)
             OutputManager().add_ok(f"Deleted NAPTR record from {host.name}.")
         except Exception as e:
             handle_exception(e)
 
 
-@command_registry.register_command(
-    prog="naptr_show",
+@naptr.register_command(
+    prog="show",
+    aliases=["host naptr_show"],
     description="Show all NAPTR records for host.",
     short_desc="Show NAPTR records.",
     flags=[
@@ -493,8 +502,9 @@ def naptr_show(args: argparse.Namespace) -> None:
     output_naptrs(host.naptrs)
 
 
-@command_registry.register_command(
-    prog="ptr_change",
+@ptr.register_command(
+    prog="change",
+    aliases=["host ptr_change"],
     description="Move PTR record from OLD to NEW.",
     short_desc="Move PTR record.",
     flags=[
@@ -534,8 +544,9 @@ def ptr_change(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Moved PTR record {ip} from {old_host.name} to {new_host.name}.")
 
 
-@command_registry.register_command(
-    prog="ptr_remove",
+@ptr.register_command(
+    prog="remove",
+    aliases=["host ptr_remove"],
     description="Remove PTR record from host.",
     short_desc="Remove PTR record.",
     flags=[
@@ -559,8 +570,9 @@ def ptr_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed PTR record {ip} from {host.name}.")
 
 
-@command_registry.register_command(
-    prog="ptr_add",
+@ptr.register_command(
+    prog="add",
+    aliases=["host ptr_add"],
     description="Create a PTR record for host.",
     short_desc="Add PTR record.",
     flags=[
@@ -597,8 +609,9 @@ def ptr_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added PTR record {ip} to {host.name}.")
 
 
-@command_registry.register_command(
-    prog="ptr_show",
+@ptr.register_command(
+    prog="show",
+    aliases=["host ptr_show"],
     description="Show PTR record matching given ip (empty input shows all PTR records).",
     short_desc="Show PTR record.",
     flags=[
@@ -624,8 +637,9 @@ def ptr_show(args: argparse.Namespace) -> None:
                 output_ptr_override(ptr)
 
 
-@command_registry.register_command(
-    prog="srv_add",
+@srv.register_command(
+    prog="add",
+    aliases=["host srv_add"],
     description="Add SRV record.",
     short_desc="Add SRV record.",
     flags=[
@@ -679,8 +693,9 @@ def srv_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added SRV record {sname} with target {host}.")
 
 
-@command_registry.register_command(
-    prog="srv_remove",
+@srv.register_command(
+    prog="remove",
+    aliases=["host srv_remove"],
     description="Remove SRV record.",
     short_desc="Remove SRV record.",
     flags=[
@@ -738,8 +753,9 @@ def srv_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed SRV record {sname} from {host.name}.")
 
 
-@command_registry.register_command(
-    prog="srv_show",
+@srv.register_command(
+    prog="show",
+    aliases=["host srv_show"],
     description="Show SRV records for the service.",
     short_desc="Show SRV records.",
     flags=[
@@ -763,8 +779,9 @@ def srv_show(args: argparse.Namespace) -> None:
     output_srvs(srvs)
 
 
-@command_registry.register_command(
-    prog="sshfp_add",
+@sshfp.register_command(
+    prog="add",
+    aliases=["host sshfp_add"],
     description="Add SSHFP record.",
     short_desc="Add SSHFP record.",
     flags=[
@@ -801,8 +818,9 @@ def sshfp_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added SSHFP record for {host.name}.")
 
 
-@command_registry.register_command(
-    prog="sshfp_remove",
+@sshfp.register_command(
+    prog="remove",
+    aliases=["host sshfp_remove"],
     description=(
         "Remove SSHFP record with a given fingerprint from the host. "
         "A missing fingerprint removes all SSHFP records for the host."
@@ -843,8 +861,9 @@ def sshfp_remove(args: argparse.Namespace) -> None:
             OutputManager().add_ok(f"Removed SSHFP record with fingerprint {fp} for {host}.")
 
 
-@command_registry.register_command(
-    prog="sshfp_show",
+@sshfp.register_command(
+    prog="show",
+    aliases=["host sshfp_show"],
     description="Show SSHFP records for the host.",
     short_desc="Show SSHFP record.",
     flags=[
@@ -866,8 +885,9 @@ def sshfp_show(args: argparse.Namespace) -> None:
     output_sshfps(sshfps)
 
 
-@command_registry.register_command(
-    prog="ttl_remove",
+@ttl.register_command(
+    prog="remove",
+    aliases=["host ttl_remove"],
     description="Remove explicit TTL for host. If NAME is an alias the alias host is updated.",
     short_desc="Remove TTL record.",
     flags=[
@@ -885,8 +905,9 @@ def ttl_remove(args: argparse.Namespace) -> None:
     ttl_set(args)
 
 
-@command_registry.register_command(
-    prog="ttl_set",
+@ttl.register_command(
+    prog="set",
+    aliases=["host ttl_set"],
     description=(
         "Set ttl for host. Valid values are 300 <= TTL <= 68400 or "
         '"default". If NAME is an alias the alias host is updated.'
@@ -935,8 +956,9 @@ def ttl_set(args: argparse.Namespace) -> None:
         OutputManager().add_ok(f"Set TTL for {target_srv} to {new_ttl}.")
 
 
-@command_registry.register_command(
-    prog="ttl_show",
+@ttl.register_command(
+    prog="show",
+    aliases=["host ttl_show"],
     description="Show ttl for name.",
     short_desc="Show TTL.",
     flags=[
@@ -955,8 +977,9 @@ def ttl_show(args: argparse.Namespace) -> None:
     output_host_ttl(host)
 
 
-@command_registry.register_command(
-    prog="txt_add",
+@txt.register_command(
+    prog="add",
+    aliases=["host txt_add"],
     description=(
         "Add a txt record to host. TEXT must be enclosed in double "
         "quotes if it contains more than one word."
@@ -988,8 +1011,9 @@ def txt_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added TXT record to {host}.")
 
 
-@command_registry.register_command(
-    prog="txt_remove",
+@txt.register_command(
+    prog="remove",
+    aliases=["host txt_remove"],
     description=" Remove TXT record for host matching TEXT.",
     short_desc="Remove TXT record.",
     flags=[
@@ -1018,8 +1042,9 @@ def txt_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed TXT record '{args.text}' from {host}.")
 
 
-@command_registry.register_command(
-    prog="txt_show",
+@txt.register_command(
+    prog="show",
+    aliases=["host txt_show"],
     description="Show all TXT records for host.",
     short_desc="Show TXT records.",
     flags=[

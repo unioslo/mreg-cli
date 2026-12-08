@@ -8,10 +8,10 @@ zone create example.org hostmaster@example.org ns1.example.org -force
 zone info example.org |! Serialnumber # Serialnumber includes the date: https://github.com/unioslo/mreg/blob/master/mreg/utils.py#L78
 zone list -forward
 zone set_ns example.org ns2.example.org  #  requires force because ns2 is unknown
-zone set_ns example.org ns2.example.org -force
-zone set_soa example.org -email hostperson@example.org -serialno 12345 -refresh 360 -retry 1800 -expire 2400 -soa-ttl 1800
-zone set_default_ttl example.org 60    # should fail, must be >= 300
-zone set_default_ttl example.org 300
+zone ns set example.org ns2.example.org -force
+zone soa set example.org -email hostperson@example.org -serialno 12345 -refresh 360 -retry 1800 -expire 2400 -soa-ttl 1800
+zone default_ttl set example.org 60    # should fail, must be >= 300
+zone default_ttl set example.org 300
 
 
 ##### Tests: Network
@@ -19,24 +19,24 @@ zone set_default_ttl example.org 300
 #    - pick next unused address
 #    - set number of reserved addresses
 network create -network 10.0.2.0/28 -desc "TinyNet"
-network list_used_addresses 10.0.2.0/28
-network list_unused_addresses 10.0.2.0/28
-network set_reserved 10.0.2.0/28 8
+network address used 10.0.2.0/28
+network address unused 10.0.2.0/28
+network reserved set 10.0.2.0/28 8
 host add tinyhost -ip 10.0.2.0/28 -contact tinyhost@example.org
-network list_used_addresses 10.0.2.0/28
-network list_unused_addresses 10.0.2.0/28
-host remove tinyhost
+network address used 10.0.2.0/28
+network address unused 10.0.2.0/28
+host delete tinyhost
 network remove 10.0.2.0/28 -force
 # ipv6
 network create -network 2001:db8::/64 -desc "Lorem ipsum dolor sit amet"
-network list_used_addresses 2001:db8::/64
-network list_unused_addresses 2001:db8::/64
-network set_reserved 2001:db8::/64 50
+network address used 2001:db8::/64
+network address unused 2001:db8::/64
+network reserved set 2001:db8::/64 50
 host add tinyhost -ip 2001:db8::/64 -contact me@example.org
 host info tinyhost | 2001
 host info tinyhost |! example.org
-host remove tinyhost
-network remove 2001:db8::/64 -f
+host delete tinyhost
+network delete 2001:db8::/64 -f
 
 
 ##### Tests: Network
@@ -45,56 +45,56 @@ network remove 2001:db8::/64 -f
 #    - network info
 #    - setting network category, location, vlan
 network create -network 10.0.1.0/24 -desc "Frozzzen"        # frozen network
-network set_frozen 10.0.1.0/24
+network frozen set 10.0.1.0/24
 host add somehost -ip 10.0.1.0/24 -contact support@example.org  # should require force, because net's frozen
-network add_excluded_range 10.0.1.0/24 10.0.1.20 10.0.1.30
+network excluded_range add 10.0.1.0/24 10.0.1.20 10.0.1.30
 host add somehost -ip 10.0.1.20 -contact support@example.org -force # should fail because ip is in excluded range
 host add somehost -ip 10.0.1.0/24 -contact support@example.org -force
-network list_used_addresses 10.0.1.0/24
-network set_description 10.0.1.0/24 "Frozen but has one host"
-network set_category 10.0.1.0/24 cat1
-network set_location 10.0.1.0/24 loc1
-network set_vlan 10.0.1.0/24 1234
+network address used 10.0.1.0/24
+network description set 10.0.1.0/24 "Frozen but has one host"
+network category set 10.0.1.0/24 cat1
+network location set 10.0.1.0/24 loc1
+network vlan set 10.0.1.0/24 1234
 network info 10.0.1.0/24
 network find -network 10.0.1.0/24 -description '*one host*' -vlan 1234 -frozen 1 -reserved 6 -dns_delegated 0 -category Yellow -location Somewhere
-network find -host somehost
-host set_contact somehost "new-support@example.org"
+network list -host somehost
+host contact set somehost "new-support@example.org"
 host history somehost
 host a_add somehost 10.0.1.0/24  # should require force, because the network is frozen
-host a_add somehost 10.0.1.0/24 -force
+host a add somehost 10.0.1.0/24 -force
 host remove somehost # requires force because host has 2 ip addresses
 host remove somehost -force
-network unset_frozen 10.0.1.0/24
+network frozen unset 10.0.1.0/24
 host add otherhost -ip 10.0.1.20 -contact support@example.org  # fails because reserved range
-network remove_excluded_range 10.0.1.0/24 10.0.1.20 10.0.1.30
+network excluded_range remove 10.0.1.0/24 10.0.1.20 10.0.1.30
 host add otherhost -ip 10.0.1.20 -contact support@example.org  # should not need force now that net is unfrozen
 host remove otherhost
 
 # IPv6
 network create -network 2001:db8::/64 -desc "Lorem ipsum dolor sit amet"
-network set_frozen 2001:db8::/64
+network frozen set 2001:db8::/64
 host add somehost -ip 2001:db8::/64 -contact m@example.org  # should require force, because the network is frozen
-network add_excluded_range 2001:db8::/64 2001:db8::20 2001:db8::30
+network excluded_range add 2001:db8::/64 2001:db8::20 2001:db8::30
 host add somehost -ip 2001:db8::20 -contact support@example.org -force # should fail, because the address is in a reserved range
 host add somehost -ip 2001:db8::/64 -contact support@example.org -force
-network set_description 2001:db8::/64 "Frozen but has one host"
+network description set 2001:db8::/64 "Frozen but has one host"
 network info 2001:db8::/64
-host aaaa_add somehost 2001:db8::/64  # should require force, because the network is frozen
-host aaaa_add somehost 2001:db8::/64 -force
+host aaaa add somehost 2001:db8::/64  # should require force, because the network is frozen
+host aaaa add somehost 2001:db8::/64 -force
 host remove somehost -force
-network unset_frozen 2001:db8::/64
+network frozen unset 2001:db8::/64
 
 # Test handling of network and broadcast address arguments
 ## IPv4
 ### Adding/changing A-records for an existing host
 host add somehost -contact support@example.org
-host a_add somehost 10.0.1.0 # should require force because it is a network address
-host a_add somehost 10.0.1.0 -force
-host a_remove somehost 10.0.1.0 # force not required for removal
-host a_add somehost 10.0.1.255 # force again (broadcast address)
-host a_add somehost 10.0.1.255 -force
-host a_change -old 10.0.1.255 -new 10.0.1.0 somehost # changing to network address, requires force
-host a_change -old 10.0.1.255 -new 10.0.1.0 somehost -force
+host a add somehost 10.0.1.0 # should require force because it is a network address
+host a add somehost 10.0.1.0 -force
+host a remove somehost 10.0.1.0 # force not required for removal
+host a add somehost 10.0.1.255 # force again (broadcast address)
+host a add somehost 10.0.1.255 -force
+host a change -old 10.0.1.255 -new 10.0.1.0 somehost # changing to network address, requires force
+host a change -old 10.0.1.255 -new 10.0.1.0 somehost -force
 host remove somehost -force # cleanup
 
 ### Adding A-records for a new host
@@ -103,18 +103,18 @@ host add somehost -ip 10.0.1.1 -force
 host remove somehost -force -override ipaddress
 host add somehost -ip 10.0.1.255 # requires force because it is a broadcast address
 host add somehost -ip 10.0.1.255 -force
-host a_remove somehost 10.0.1.255 # cleanup
+host a remove somehost 10.0.1.255 # cleanup
 
 ## IPv6
 ### Adding/changing AAAA-records for an existing host
-host aaaa_add somehost 2001:db8:: # should require force because it is a network address
-host aaaa_add somehost 2001:db8:: -force
-host aaaa_remove somehost 2001:db8:: # force not required for removal
-host aaaa_add somehost 2001:db8::ffff:ffff:ffff:ffff # force again (broadcast address)
-host aaaa_add somehost 2001:db8::ffff:ffff:ffff:ffff -force
-host aaaa_change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost # changing to network address, requires force
-host aaaa_change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost -force
-host aaaa_remove somehost 2001:db8::ffff:ffff:ffff:ffff # force not required for removal
+host aaaa add somehost 2001:db8:: # should require force because it is a network address
+host aaaa add somehost 2001:db8:: -force
+host aaaa remove somehost 2001:db8:: # force not required for removal
+host aaaa add somehost 2001:db8::ffff:ffff:ffff:ffff # force again (broadcast address)
+host aaaa add somehost 2001:db8::ffff:ffff:ffff:ffff -force
+host aaaa change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost # changing to network address, requires force
+host aaaa change -old 2001:db8::ffff:ffff:ffff:ffff -new 2001:db8:: somehost -force
+host aaaa remove somehost 2001:db8::ffff:ffff:ffff:ffff # force not required for removal
 host remove somehost -force -override ipaddress# cleanup
 
 ### Adding AAAA-records for a new host
@@ -127,7 +127,7 @@ host add somehost -ip 10.0.1.255 -force
 # Cleanup
 host remove somehost -force
 network remove 10.0.1.0/24 -f
-network remove 2001:db8::/64 -f
+network delete 2001:db8::/64 -f
 
 
 ##### Tests: Hostgroups
@@ -139,19 +139,19 @@ group create mygroup "This describes the group"
 host add testhost1
 host add testhost2
 group host_add mygroup testhost1
-group host_add mygroup testhost2
-group owner_add mygroup myself
-group host_remove mygroup testhost2
+group host add mygroup testhost2
+group owner add mygroup myself
+group host remove mygroup testhost2
 group info mygroup
 group history mygroup
 group create yourgroup "meh"
-group group_add mygroup yourgroup
+group group add mygroup yourgroup
 group info mygroup
 group find *group
 group find your
-group group_remove mygroup yourgroup
-group owner_add mygroup anotherowner
-group owner_remove mygroup myself
+group group remove mygroup yourgroup
+group owner add mygroup anotherowner
+group owner remove mygroup myself
 group history mygroup
 group delete mygroup     # fails because the group contains testhost1, must force
 group delete mygroup -force
@@ -163,14 +163,14 @@ host remove testhost2
 ##### Tests: Delegations
 #   - create, delete, list
 #   - set delegation comment
-zone delegation_create example.org wut.example.org ns2.example.org -force
+zone delegation create example.org wut.example.org ns2.example.org -force
 zone delegation_comment_set example.org wut.example.org "This is a comment"
-zone delegation_list example.org
+zone delegation list example.org
 host add testhost.wut.example.org   #  should fail: host is in delegation, should require force
 host add testhost.wut.example.org -force  # should work
 host remove testhost.wut.example.org
-zone delegation_comment_remove example.org wut.example.org
-zone delegation_delete example.org wut.example.org
+zone delegation comment unset example.org wut.example.org
+zone delegation delete example.org wut.example.org
 
 
 ##### Tests: Policy
@@ -179,55 +179,55 @@ zone delegation_delete example.org wut.example.org
 #   - add/remove hosts from policies
 #   - rename
 #   - set description
-policy atom_create apple "Here's the description"
-policy atom_create orange "Round and orange"
+policy atom create apple "Here's the description"
+policy atom create orange "Round and orange"
 policy list_atoms *
-policy list_atoms ppl
-policy role_create fruit "5 a day"
-policy list_roles *
-policy list_roles fru
-policy add_atom fruit apple
-policy add_atom fruit orange
+policy atom list ppl
+policy role create fruit "5 a day"
+policy role list *
+policy role list fru
+policy role atom add fruit apple
+policy role atom add fruit orange
 policy info orange
 policy info fruit
-policy list_members fruit
-policy atom_history apple
-policy atom_delete apple  # Should fail because 'apple' is used in role 'fruit'
-policy remove_atom fruit apple
-policy atom_history apple
-policy atom_delete apple
-policy set_description orange "Juicy"
+policy role atom list fruit
+policy atom history apple
+policy atom delete apple  # Should fail because 'apple' is used in role 'fruit'
+policy role atom remove fruit apple
+policy atom history apple
+policy atom delete apple
+policy description set orange "Juicy"
 policy rename orange tangerine
 host add foo
 host info foo
-policy host_add tangerine foo # should fail, tangerine is an atom, not a role
-policy host_add fruit foo
-policy list_hosts fruit
-policy host_list foo
+policy role host add tangerine foo # should fail, tangerine is an atom, not a role
+policy role host add fruit foo
+policy role host list fruit
+policy host list foo
 host info foo
-policy host_remove fruit foo
-policy remove_atom fruit banana # should fail
-policy remove_atom fruit tangerine
-policy role_delete vegetables  # fails, that role doesn't exist
-policy role_history fruit
-policy role_delete fruit
-policy atom_delete tangerine
+policy role host remove fruit foo
+policy role atom remove fruit banana # should fail
+policy role atom remove fruit tangerine
+policy role delete vegetables  # fails, that role doesn't exist
+policy role history fruit
+policy role delete fruit
+policy atom delete tangerine
 host remove foo
 
 
 ##### Tests: Network permissions
 #   - add/remove permissions for network ranges
-permission network_add 10.0.0.0/24 somegroup "[abc]+.uio.no"
+permission network add 10.0.0.0/24 somegroup "[abc]+.uio.no"
 permission network_list
-permission network_remove 10.0.0.0/24 othergroup "[abc]*.uio.no"  # fails, no match
-permission network_remove 10.0.0.0/24 somegroup "[abc]+.uio.no"
+permission network remove 10.0.0.0/24 othergroup "[abc]*.uio.no"  # fails, no match
+permission network remove 10.0.0.0/24 somegroup "[abc]+.uio.no"
 
 
 ##### Tests: DHCP
 #   - associate / disassociate ip with mac address
 network create -network 10.0.0.0/24 -desc foo -vlan 1234
 host add foo
-host a_add foo 10.0.0.5
+host a add foo 10.0.0.5
 dhcp assoc 1.2.3.4 aa:bb:cc:dd:ee:ff  # doesn't work, because ip addr doesn't exist
 dhcp assoc 10.0.0.5 aa:bb:cc:dd:ee:ff
 dhcp disassoc 1.2.3.4    # ip addr dosnt exst
@@ -236,25 +236,25 @@ dhcp assoc meh 11:22:33:44:55:66  # host not found
 dhcp assoc foo aa:bb:cc:dd:ee:ff
 dhcp disassoc foo
 dhcp disassoc meh   # host not found
-host a_remove foo 10.0.0.5
+host a remove foo 10.0.0.5
 dhcp assoc foo aa:bb:cc:dd:ee:ff # doesn't work, because the host doesn't have any ip addresses
 
 # Test handling of multiple IPs on a host
-host a_add foo 10.0.0.5
-host a_add foo 10.0.0.6 -f
+host a add foo 10.0.0.5
+host a add foo 10.0.0.6 -f
 dhcp assoc foo aa:bb:cc:dd:ee:ff # should fail, two IPs of same type
-host a_remove foo 10.0.0.6
+host a remove foo 10.0.0.6
 network create -network 2001:db8::/64 -desc "foo_ipv6" -vlan 1234
 network create -network 2001:db9::/64 -desc "notfoo_ipv6" -vlan 1235
-host aaaa_add foo 2001:db9::5 -f
+host aaaa add foo 2001:db9::5 -f
 dhcp assoc foo aa:bb:cc:dd:ee:ff # should fail, the host has two IPs of different types on different VLANs.
-host aaaa_remove foo 2001:db9::5
-host aaaa_add foo 2001:db8::5 -f
+host aaaa remove foo 2001:db9::5
+host aaaa add foo 2001:db8::5 -f
 dhcp assoc foo aa:bb:cc:dd:ee:ff # should work, the host now has two IPs of different types on the same VLAN.
 host info foo # should work and show both IPs
 host remove foo -f
 network remove 10.0.0.0/24 -f
-network remove 2001:db8::/64 -f
+network delete 2001:db8::/64 -f
 network remove 2001:db9::/64 -f
 
 
@@ -262,90 +262,90 @@ network remove 2001:db9::/64 -f
 #   - all the host sub-commands
 network create -network 10.0.0.0/24 -desc "lorem ipsum"
 network create -network 2001:db8::/64 -desc "dolor sit amet"
-host add foo -ip 10.0.0.10 -contact hi@ho.com -comment "meh" -macaddress 11:22:33:aa:bb:cc
+host create foo -ip 10.0.0.10 -contact hi@ho.com -comment "meh" -macaddress 11:22:33:aa:bb:cc
 host info foo
 host find -name *oo*
-host find -contact hi*
-host find -comment meh
-host find -name f* -contact h* -comment m*
+host list -contact hi*
+host list -comment meh
+host list -name f* -contact h* -comment m*
 host rename foo bar
-host set_comment bar 'This is the comment'
-host set_contact bar "I'm the contact"   # fails because invalid email address
-host set_contact bar me@example.org
+host comment set bar 'This is the comment'
+host contact set bar "I'm the contact"   # fails because invalid email address
+host contact set bar me@example.org
 # IPv4 management
-host a_add bar 10.0.0.12  # must force
-host a_add bar 10.0.0.12 -f
-host a_add bar 10.0.0.13 -macaddress 11:22:33:44:55:66 -force
-host a_change -old 10.0.0.12 -new 10.0.0.14 bar
-host a_change -old 10.0.0.13 -new 10.0.0.15 bar   # has mac addr, should keep it assigned to the new ip
-host a_remove bar 10.0.0.13
+host a add bar 10.0.0.12  # must force
+host a add bar 10.0.0.12 -f
+host a add bar 10.0.0.13 -macaddress 11:22:33:44:55:66 -force
+host a change -old 10.0.0.12 -new 10.0.0.14 bar
+host a change -old 10.0.0.13 -new 10.0.0.15 bar   # has mac addr, should keep it assigned to the new ip
+host a remove bar 10.0.0.13
 host add baz
-host a_move -ip 10.0.0.10 -fromhost bar -tohost baz
-host a_show baz
+host a move -ip 10.0.0.10 -fromhost bar -tohost baz
+host a show baz
 # IPv6 management
-host aaaa_add bar 2001:db8::/64  # must force
-host aaaa_add bar 2001:db8::11 -f
-host aaaa_add bar 2001:db8::12 -macaddress 11:22:33:44:55:67 -f
+host aaaa add bar 2001:db8::/64  # must force
+host aaaa add bar 2001:db8::11 -f
+host aaaa add bar 2001:db8::12 -macaddress 11:22:33:44:55:67 -f
 host remove bar # should fail, because it has multiple addresses, must force
-host aaaa_show bar
-host aaaa_change -old 2001:db8::11 -new 2001:db8::13 bar
-host aaaa_change -old 2001:db8::12 -new 2001:db8::14 bar  # has mac addr, should keep it assigned to the new ip
-host aaaa_remove bar 2001:db8::13
-host aaaa_move -ip 2001:db8::14 -fromhost bar -tohost baz
-host a_show baz
+host aaaa show bar
+host aaaa change -old 2001:db8::11 -new 2001:db8::13 bar
+host aaaa change -old 2001:db8::12 -new 2001:db8::14 bar  # has mac addr, should keep it assigned to the new ip
+host aaaa remove bar 2001:db8::13
+host aaaa move -ip 2001:db8::14 -fromhost bar -tohost baz
+host a show baz
 # CNAME
-host cname_add bar fubar
+host cname add bar fubar
 host remove bar # should fail, because it has a cname record, must force and override with 'cname'
-host cname_show bar
-host cname_remove bar fubar
+host cname show bar
+host cname remove bar fubar
 # HINFO
-host hinfo_add baz x86 Win
-host hinfo_show baz
-host hinfo_remove baz
+host hinfo add baz x86 Win
+host hinfo show baz
+host hinfo remove baz
 # LOC
-host loc_add baz "52 22 23.000 N 4 53 32.000 E -2.00m 0.00m 10000m 10m"
-host loc_show baz
-host loc_remove baz
+host loc add baz "52 22 23.000 N 4 53 32.000 E -2.00m 0.00m 10000m 10m"
+host loc show baz
+host loc remove baz
 # MX
-host mx_add baz 10 mail.example.org
-host mx_show baz
+host mx add baz 10 mail.example.org
+host mx show baz
 host remove baz # Should fail, because it has an MX record, must force and override with 'mx'
-host mx_remove baz 10 mail.example.org
+host mx remove baz 10 mail.example.org
 # NAPTR
-host naptr_add -name baz -preference 16384 -order 3 -flag u -service "SIP" -regex "[abc]+" -replacement "wonk"
-host naptr_show baz
-host naptr_remove -name baz -preference 16384 -order 3 -flag u -service "sip" -regex "[abc]+" -replacement "wonk"
+host naptr add -name baz -preference 16384 -order 3 -flag u -service "SIP" -regex "[abc]+" -replacement "wonk"
+host naptr show baz
+host naptr remove -name baz -preference 16384 -order 3 -flag u -service "sip" -regex "[abc]+" -replacement "wonk"
 ## Add 2 nearly identical records with different services
-host naptr_add -name baz -preference 101 -order 4 -flag s -service http+I2R -regex "" -replacement .
-host naptr_add -name baz -preference 101 -order 4 -flag s -service ftp+I2R -regex "" -replacement .
-host naptr_remove -name baz -preference 101 -order 4 -replacement . # fails, too many matches
-host naptr_remove -name baz -preference 101 -order 4 -replacement . -force
+host naptr add -name baz -preference 101 -order 4 -flag s -service http+I2R -regex "" -replacement .
+host naptr add -name baz -preference 101 -order 4 -flag s -service ftp+I2R -regex "" -replacement .
+host naptr remove -name baz -preference 101 -order 4 -replacement . # fails, too many matches
+host naptr remove -name baz -preference 101 -order 4 -replacement . -force
 # PTR
-host ptr_add 10.0.0.20 baz.example.org
-host ptr_show 10.0.0.20
+host ptr add 10.0.0.20 baz.example.org
+host ptr show 10.0.0.20
 host add clover
-host ptr_change -ip 10.0.0.20 -old baz -new clover
-host ptr_remove 10.0.0.20 clover
+host ptr change -ip 10.0.0.20 -old baz -new clover
+host ptr remove 10.0.0.20 clover
 network
 # SRV
-host srv_add -name "whatever" -priority 1 -weight 1 -port 80 -host baz  # doesn't work
-host srv_add -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host baz.example.org
-host srv_show "_sip._tcp.example.org"
-host srv_remove -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host baz.example.org
+host srv add -name "whatever" -priority 1 -weight 1 -port 80 -host baz  # doesn't work
+host srv add -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host baz.example.org
+host srv show "_sip._tcp.example.org"
+host srv remove -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host baz.example.org
 # SSHFP
-host sshfp_add bar 1 1 12345678abcde
-host sshfp_show bar
-host sshfp_remove -fingerprint 394875985 bar   # not found
-host sshfp_remove bar
+host sshfp add bar 1 1 12345678abcde
+host sshfp show bar
+host sshfp remove -fingerprint 394875985 bar   # not found
+host sshfp remove bar
 # ttl
-host ttl_set bar 3600
-host ttl_show bar
-host ttl_remove bar
+host ttl set bar 3600
+host ttl show bar
+host ttl remove bar
 # TXT
-host txt_add bar "Lorem ipsum dolor sit amet"
-host txt_show bar
-host txt_remove bar "Whatever"   # no match
-host txt_remove bar "Lorem ipsum dolor sit amet"
+host txt add bar "Lorem ipsum dolor sit amet"
+host txt show bar
+host txt remove bar "Whatever"   # no match
+host txt remove bar "Lorem ipsum dolor sit amet"
 # wildcard
 host add *.example.org -force
 host remove *.example.org
@@ -362,47 +362,47 @@ host remove directok
 # Test handling of overrides
 # MX
 host add foo -ip 10.0.0.10 -contact "foo@example.org"
-host mx_add foo 10 mail.example.org
+host mx add foo 10 mail.example.org
 host remove foo # Should fail, because it has an MX record, must force and override with 'mx'
 host remove foo -force -override mx
 
 # PTR
 host add foo -ip 10.0.0.10 -contact "foo@example.org"
-host ptr_add 10.0.0.11 foo.example.org
+host ptr add 10.0.0.11 foo.example.org
 host remove foo # Should fail, because it has a PTR record, must force and override with 'ptr'
 host remove foo -force -override ptr
 
 # NAPTR
 host add foo -ip 10.0.0.10 -contact "foo@example.org"
-host naptr_add -name foo -preference 16384 -order 3 -flag u -service "SIP" -regex "[abc]+" -replacement "wonk"
+host naptr add -name foo -preference 16384 -order 3 -flag u -service "SIP" -regex "[abc]+" -replacement "wonk"
 host remove foo
 host remove foo -force -override naptr
 
 # SRV
 host add foo -ip 10.0.0.10 -contact "foo@example.org"
-host srv_add -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host foo.example.org
+host srv add -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host foo.example.org
 host remove foo # Should fail, because it has an SRV record, must force and override with 'srv'
 host remove foo -force -override srv
 
 # CNAME
 host add foo -ip 10.0.0.10 -contact "foo@example.org"
-host cname_add foo fubar
+host cname add foo fubar
 host remove foo # Should fail, because it has a CNAME record, must force and override with 'cname'
 host remove foo -force -override cname
 
 # All of the above
 host add foo -ip 10.0.0.10 -contact "foo@example.org"
-host mx_add foo 10 mail.example.org
-host ptr_add 10.0.0.11 foo.example.org
-host naptr_add -name foo -preference 16384 -order 3 -flag u -service "SIP" -regex "[abc]+" -replacement "wonk"
-host srv_add -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host foo.example.org
-host cname_add foo fubar
+host mx add foo 10 mail.example.org
+host ptr add 10.0.0.11 foo.example.org
+host naptr add -name foo -preference 16384 -order 3 -flag u -service "SIP" -regex "[abc]+" -replacement "wonk"
+host srv add -name "_sip._tcp.example.org" -priority 10 -weight 5 -port 3456 -host foo.example.org
+host cname add foo fubar
 host remove foo # Should fail, because it has multiple records, must force and override with everything.
 host remove foo -force -override mx,ptr,naptr,srv,cname
 
 
 network remove 10.0.0.0/24 -f
-network remove 2001:db8::/64 -f
+network delete 2001:db8::/64 -f
 
 
 ##### Tests: Label admin
@@ -414,117 +414,117 @@ label add postit 'This is a label'
 label list
 label info postit
 label rename postit mylabel
-label set_description mylabel 'This is the new description'
-label remove mylabel
+label description set mylabel 'This is the new description'
+label delete mylabel
 # Roles
-label add postit 'A label again'
-policy role_create myrole 'This is the description'
-policy label_add postit myrole
-policy list_roles *
+label create postit 'A label again'
+policy role create myrole 'This is the description'
+policy role label add postit myrole
+policy role list *
 policy info myrole
 label info postit
-policy label_remove postit myrole
-policy role_delete myrole
+policy role label remove postit myrole
+policy role delete myrole
 # Permissions
-permission network_add 192.168.0.0/16 mygroup .*
-permission label_add 192.168.0.0/16 mygroup .* postit
+permission network add 192.168.0.0/16 mygroup .*
+permission label add 192.168.0.0/16 mygroup .* postit
 permission network_list
 label info postit
-permission label_remove 192.168.0.0/16 mygroup .* postit
+permission label remove 192.168.0.0/16 mygroup .* postit
 permission network_list
-permission network_remove 192.168.0.0/16 mygroup .*
-label remove postit
+permission network remove 192.168.0.0/16 mygroup .*
+label delete postit
 
 
 ##### Tests: Network Policy
 network create -network 10.0.2.0/28 -desc "TinyNet"
-network policy_attribute_create foo "Foo attribute"
-network policy_attribute_create bar "Bar attribute"
-network policy_attribute_create baz "Baz attribute"
-network policy_create SecurePolicy "Secure policy for a network" -attribute foo -attribute bar
-network policy_create Autoconfigure "Automatic host configuration" -attribute baz
-network policy_create NoICMP "ICMP disallowed" # no attributes
-network policy_list
-network policy_info SecurePolicy
-network policy_info Autoconfigure
-network policy_add 10.0.2.0/28 SecurePolicy
-network policy_add 10.0.2.0/28 Autoconfigure # requires force
-network policy_add 10.0.2.0/28 Autoconfigure -force
-network set_max_communities 10.0.2.0/28 5
+network policy attribute create foo "Foo attribute"
+network policy attribute create bar "Bar attribute"
+network policy attribute create baz "Baz attribute"
+network policy create SecurePolicy "Secure policy for a network" -attribute foo -attribute bar
+network policy create Autoconfigure "Automatic host configuration" -attribute baz
+network policy create NoICMP "ICMP disallowed" # no attributes
+network policy list
+network policy info SecurePolicy
+network policy info Autoconfigure
+network policy add 10.0.2.0/28 SecurePolicy
+network policy add 10.0.2.0/28 Autoconfigure # requires force
+network policy add 10.0.2.0/28 Autoconfigure -force
+network max_communities set 10.0.2.0/28 5
 network info 10.0.2.0/28
-network unset_max_communities 10.0.2.0/28
+network max_communities unset 10.0.2.0/28
 network info 10.0.2.0/28
-network policy_delete Autoconfigure # requires force
-network policy_delete Autoconfigure -force
+network policy delete Autoconfigure # requires force
+network policy delete Autoconfigure -force
 network info 10.0.2.0/28
-network policy_list
-network policy_add 10.0.2.0/28 SecurePolicy
-network policy_rename SecurePolicy InsecurePolicy
-network policy_list
+network policy list
+network policy add 10.0.2.0/28 SecurePolicy
+network policy rename SecurePolicy InsecurePolicy
+network policy list
 network info 10.0.2.0/28
-network policy_set_description InsecurePolicy "Insecure policy for a network"
-network policy_attribute_add InsecurePolicy baz
-network policy_attribute_set_description baz "Baz attribute (new)"
-network policy_attribute_list
-network policy_attribute_remove InsecurePolicy foo
-network policy_info InsecurePolicy
-network policy_attribute_delete bar # requires force (in use)
-network policy_attribute_delete bar -force
+network policy description set InsecurePolicy "Insecure policy for a network"
+network policy attribute add InsecurePolicy baz
+network policy attribute description set baz "Baz attribute (new)"
+network policy attribute list
+network policy attribute remove InsecurePolicy foo
+network policy info InsecurePolicy
+network policy attribute delete bar # requires force (in use)
+network policy attribute delete bar -force
 
 # Communities
 host add tinyhost -ip 10.0.2.0/28 -macaddress 11:22:33:aa:bb:cc -contact tinyhost@example.org
-network community_create 10.0.2.0/28 guests "Guest hosts."
-network community_create 10.0.2.0/28 lab "Lab hosts."
-network community_list 10.0.2.0/28
-network community_host_add tinyhost guests
+network community create 10.0.2.0/28 guests "Guest hosts."
+network community create 10.0.2.0/28 lab "Lab hosts."
+network community list 10.0.2.0/28
+network community host add tinyhost guests
 host info tinyhost
-network community_host_add tinyhost lab
+network community host add tinyhost lab
 host info tinyhost
-# TODO: test network community_host_add with specific IP address on host with multiple IPs
-network community_info 10.0.2.0/28 guests
-network community_info 10.0.2.0/28 lab
+# TODO: test network community host add with specific IP address on host with multiple IPs
+network community info 10.0.2.0/28 guests
+network community info 10.0.2.0/28 lab
 
 # Custom community mapping template pattern
-network policy_create CustomPattern "Custom community mapping template pattern" -pattern "custom" # no attributes
+network policy create CustomPattern "Custom community mapping template pattern" -pattern "custom" # no attributes
 network create -network 10.0.3.0/24 -desc "CustomPatternNet" -policy CustomPattern # add policy during creation
-network policy_info CustomPattern
-network community_create 10.0.3.0/24 foo "Foo community"
-network community_info 10.0.3.0/24 foo
-network policy_set_pattern CustomPattern "newpattern"
-network community_info 10.0.3.0/24 foo
-network policy_unset_pattern CustomPattern
-network community_info 10.0.3.0/24 foo
+network policy info CustomPattern
+network community create 10.0.3.0/24 foo "Foo community"
+network community info 10.0.3.0/24 foo
+network policy pattern set CustomPattern "newpattern"
+network community info 10.0.3.0/24 foo
+network policy pattern unset CustomPattern
+network community info 10.0.3.0/24 foo
 network remove 10.0.3.0/24 -force
-network policy_delete CustomPattern
+network policy delete CustomPattern
 
 ## Rename community
-network community_rename 10.0.2.0/28 lab labequipment
-network community_set_description 10.0.2.0/28 labequipment "Lab equipment (expensive)"
-network community_info 10.0.2.0/28 labequipment
+network community rename 10.0.2.0/28 lab labequipment
+network community description set 10.0.2.0/28 labequipment "Lab equipment (expensive)"
+network community info 10.0.2.0/28 labequipment
 
 ## Add another host to a community before displaying communities with hosts
 host add tinierhost -ip 10.0.2.0/28 -contact tinierhost@example.org
-network community_host_add tinierhost guests
-network community_list 10.0.2.0/28 -hosts
+network community host add tinierhost guests
+network community list 10.0.2.0/28 -hosts
 
 ## Attempt to add host from other network to community (fails)
 network create -network 10.0.0.0/24 -desc "MediumNet"
 host add mediumhost -ip 10.0.0.0/24 -macaddress 11:22:34:aa:bb:cd -contact mediumhost@example.org
-network community_host_add mediumhost labequipment # fails, community not found in network
+network community host add mediumhost labequipment # fails, community not found in network
 host remove mediumhost -force
 network remove 10.0.0.0/24
 
 ## Delete community (remove host from community first)
-network community_delete 10.0.2.0/28 labequipment # fails
-network community_host_remove tinyhost labequipment
-network community_delete 10.0.2.0/28 labequipment
+network community delete 10.0.2.0/28 labequipment # fails
+network community host remove tinyhost labequipment
+network community delete 10.0.2.0/28 labequipment
 
 ## Delete community with hosts (force)
-network community_delete 10.0.2.0/28 guests # fails
-network community_delete 10.0.2.0/28 guests -force
+network community delete 10.0.2.0/28 guests # fails
+network community delete 10.0.2.0/28 guests -force
 
 ## Clean up community resources
-host remove tinyhost
+host delete tinyhost
 host remove tinierhost
 network remove 10.0.2.0/28 -force
 

@@ -14,6 +14,9 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 command_registry = CommandRegistry()
+description = command_registry.group(
+    "description", "Manage label description.", "Manage label description"
+)
 
 
 class LabelCommands(BaseCommand):
@@ -25,7 +28,8 @@ class LabelCommands(BaseCommand):
 
 
 @command_registry.register_command(
-    prog="add",
+    prog="create",
+    aliases=["label add"],
     description="Add a label",
     short_desc="Add a label",
     flags=[
@@ -64,7 +68,8 @@ def label_list(_: argparse.Namespace) -> None:
 
 
 @command_registry.register_command(
-    prog="remove",
+    prog="delete",
+    aliases=["label remove"],
     description="Remove a label",
     short_desc="Remove a label",
     flags=[
@@ -126,8 +131,9 @@ def label_rename(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f'Renamed label "{args.oldname}" to "{args.newname}"')
 
 
-@command_registry.register_command(
-    prog="set_description",
+@description.register_command(
+    prog="set",
+    aliases=["label set_description"],
     description="Set the description for the label",
     short_desc="Describe a label",
     flags=[
