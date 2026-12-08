@@ -2,9 +2,9 @@
 
 Commands implemented:
 
-    - bacnetid_add
-    - bacnetid_remove
-    - bacnetid_list
+    - bacnetid add
+    - bacnetid remove
+    - bacnetid list
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import argparse
 from mreg_api.models import BacnetID
 
 from mreg_cli.client import get_client
-from mreg_cli.commands.host import registry as command_registry
+from mreg_cli.commands.host import bacnetid
 from mreg_cli.exceptions import (
     CreateError,
     EntityAlreadyExists,
@@ -27,8 +27,9 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 
-@command_registry.register_command(
-    prog="bacnetid_add",
+@bacnetid.register_command(
+    prog="add",
+    aliases=["host bacnetid_add"],
     description="Assign a BACnet ID to the host.",
     short_desc="Add BACnet ID",
     flags=[
@@ -69,8 +70,9 @@ def bacnetid_add(args: argparse.Namespace) -> None:
         raise CreateError(f"Failed to assign BACnet ID {id_} to {host.name}.")
 
 
-@command_registry.register_command(
-    prog="bacnetid_remove",
+@bacnetid.register_command(
+    prog="remove",
+    aliases=["host bacnetid_remove"],
     description="Unassign the BACnet ID from the host.",
     short_desc="Remove BACnet ID",
     flags=[
@@ -94,8 +96,9 @@ def bacnetid_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Unassigned BACnet ID {host_bacnet.id} from {host.name}.")
 
 
-@command_registry.register_command(
-    prog="bacnetid_list",
+@bacnetid.register_command(
+    prog="list",
+    aliases=["host bacnetid_list"],
     description="Find/list BACnet IDs and hostnames by ID.",
     short_desc="List used BACnet IDs",
     flags=[

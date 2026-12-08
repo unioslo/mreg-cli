@@ -17,6 +17,17 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 command_registry = CommandRegistry()
+delegation = command_registry.group(
+    "delegation", "Manage zone delegations.", "Manage zone delegations"
+)
+delegation_comment = delegation.group(
+    "comment", "Manage delegation comments.", "Manage delegation comments"
+)
+ns = command_registry.group("ns", "Manage zone nameservers.", "Manage zone nameservers")
+soa = command_registry.group("soa", "Manage zone SOA.", "Manage zone SOA")
+default_ttl = command_registry.group(
+    "default_ttl", "Manage zone default TTL.", "Manage zone default TTL"
+)
 
 
 def _output_zones_by_type(forward: bool, reverse: bool) -> None:
@@ -68,8 +79,9 @@ def create(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Created zone {zone_obj.name}")
 
 
-@command_registry.register_command(
-    prog="delegation_create",
+@delegation.register_command(
+    prog="create",
+    aliases=["zone delegation_create"],
     description=(
         "Create new zone delegation. Requires force if ns or zone doesn't exist in MREG."
     ),
@@ -128,8 +140,9 @@ def zone_delete(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Deleted zone {zone_obj.name}")
 
 
-@command_registry.register_command(
-    prog="delegation_delete",
+@delegation.register_command(
+    prog="delete",
+    aliases=["zone delegation_delete"],
     description="Delete a zone delegation",
     short_desc="Delete a zone delegation",
     flags=[
@@ -156,8 +169,8 @@ def delegation_delete(args: argparse.Namespace) -> None:
 
 @command_registry.register_command(
     prog="info",
-    description="Delete a zone",
-    short_desc="Delete a zone",
+    description="Show information about a zone.",
+    short_desc="Show zone info.",
     flags=[
         Flag("zone", description="Zone name.", metavar="ZONE"),
     ],
@@ -203,8 +216,9 @@ def zone_list(args: argparse.Namespace) -> None:
     _output_zones_by_type(args.forward, args.reverse)
 
 
-@command_registry.register_command(
-    prog="delegation_list",
+@delegation.register_command(
+    prog="list",
+    aliases=["zone delegation_list"],
     description="List a zone's delegations",
     short_desc="List a zone's delegations",
     flags=[
@@ -222,8 +236,9 @@ def zone_delegation_list(args: argparse.Namespace) -> None:
     output_delegations(zone_obj)
 
 
-@command_registry.register_command(
-    prog="delegation_comment_set",
+@delegation_comment.register_command(
+    prog="set",
+    aliases=["zone delegation_comment_set"],
     description="Set a comment for zone delegation",
     short_desc="Set a comment for zone delegation",
     flags=[
@@ -247,8 +262,9 @@ def zone_delegation_comment_set(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated comment for {delegation}")
 
 
-@command_registry.register_command(
-    prog="delegation_comment_remove",
+@delegation_comment.register_command(
+    prog="unset",
+    aliases=["zone delegation_comment_remove"],
     description="Remove a comment for zone delegation",
     short_desc="Remove a comment for zone delegation",
     flags=[
@@ -270,8 +286,9 @@ def zone_delegation_comment_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed comment for {delegation}")
 
 
-@command_registry.register_command(
-    prog="set_ns",
+@ns.register_command(
+    prog="set",
+    aliases=["zone set_ns"],
     description="Update nameservers for an existing zone.",
     short_desc="Update nameservers for an existing zone.",
     flags=[
@@ -309,8 +326,9 @@ class ZoneSetSoaKwargs(TypedDict, total=False):
     soa_ttl: NotRequired[int]
 
 
-@command_registry.register_command(
-    prog="set_soa",
+@soa.register_command(
+    prog="set",
+    aliases=["zone set_soa"],
     description="Updated the SOA of a zone.",
     short_desc="Updated the SOA of a zone.",
     flags=[
@@ -368,8 +386,9 @@ def set_soa(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated SOA for {zone}")
 
 
-@command_registry.register_command(
-    prog="set_default_ttl",
+@default_ttl.register_command(
+    prog="set",
+    aliases=["zone set_default_ttl"],
     description="Set the default TTL of a zone.",
     short_desc="Set the default TTL of a zone.",
     flags=[

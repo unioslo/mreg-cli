@@ -16,6 +16,10 @@ from mreg_cli.types import Flag, QueryParams
 from mreg_cli.utilities.shared import convert_wildcard_to_regex
 
 command_registry = CommandRegistry()
+network = command_registry.group(
+    "network", "Manage network permissions.", "Manage network permissions"
+)
+label = command_registry.group("label", "Manage permission labels.", "Manage permission labels")
 
 
 class PermissionCommands(BaseCommand):
@@ -28,8 +32,9 @@ class PermissionCommands(BaseCommand):
         )
 
 
-@command_registry.register_command(
-    prog="network_list",
+@network.register_command(
+    prog="list",
+    aliases=["permission network_list"],
     description="List permissions for networks",
     short_desc="List permissions for networks",
     flags=[
@@ -93,8 +98,9 @@ def network_list(args: argparse.Namespace) -> None:
     )
 
 
-@command_registry.register_command(
-    prog="network_add",
+@network.register_command(
+    prog="add",
+    aliases=["permission network_add"],
     description="Add permission for network",
     short_desc="Add permission for network",
     flags=[
@@ -126,8 +132,9 @@ def network_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added permission to {perm.range}")
 
 
-@command_registry.register_command(
-    prog="network_remove",
+@network.register_command(
+    prog="remove",
+    aliases=["permission network_remove"],
     description="Remove permission for network",
     short_desc="Remove permission for network",
     flags=[
@@ -148,8 +155,9 @@ def network_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed permission for {args.range}")
 
 
-@command_registry.register_command(
-    prog="label_add",
+@label.register_command(
+    prog="add",
+    aliases=["permission label_add"],
     description="Add a label to a permission",
     short_desc="Add label",
     flags=[
@@ -171,8 +179,9 @@ def add_label_to_permission(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added the label {args.label!r} to the permission.")
 
 
-@command_registry.register_command(
-    prog="label_remove",
+@label.register_command(
+    prog="remove",
+    aliases=["permission label_remove"],
     description="Remove a label from a permission",
     short_desc="Remove label",
     flags=[

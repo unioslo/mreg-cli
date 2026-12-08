@@ -6,9 +6,12 @@ Commands implemented:
     - remove
     - rename
     - info
-    - find
-    - set_comment
-    - set_contact
+    - list
+    - comment set
+    - contact add
+    - contact remove
+    - contact set
+    - contact unset
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ from mreg_api.models.fields import HostName, MacAddress
 from typing_extensions import NotRequired, TypedDict, override
 
 from mreg_cli.client import get_client
+from mreg_cli.commands.host import comment, contact
 from mreg_cli.commands.host import registry as command_registry
 from mreg_cli.exceptions import (
     DeleteError,
@@ -52,6 +56,7 @@ from mreg_cli.utilities.shared import convert_wildcard_to_regex
 
 @command_registry.register_command(
     prog="add",
+    aliases=["host create"],
     description=(
         "Add a new host with the given name, ip or network and contact. comment is optional."
     ),
@@ -348,6 +353,7 @@ class OverrideRequired(NamedTuple, Generic[T]):
 
 @command_registry.register_command(
     prog="remove",
+    aliases=["host delete"],
     description="Remove the given host.",
     short_desc="Remove a host",
     flags=[
@@ -528,7 +534,8 @@ def host_info(args: argparse.Namespace) -> None:
 
 
 @command_registry.register_command(
-    prog="find",
+    prog="list",
+    aliases=["host find"],
     description="Lists hosts matching search criteria",
     short_desc="Lists hosts matching search criteria",
     flags=[
@@ -634,9 +641,10 @@ def rename(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"renamed {old_host} to {new_name}")
 
 
-# Add 'set_comment' as a sub command to the 'host' command
-@command_registry.register_command(
-    prog="set_comment",
+# Add 'comment set' as a sub command to the 'host' command
+@comment.register_command(
+    prog="set",
+    aliases=["host set_comment"],
     description="Set comment for host. If NAME is an alias the cname host is updated.",
     short_desc="Set comment.",
     flags=[
@@ -663,8 +671,9 @@ def set_comment(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated comment of {host} to {args.comment}")
 
 
-@command_registry.register_command(
-    prog="set_contact",
+@contact.register_command(
+    prog="set",
+    aliases=["host set_contact"],
     description=(
         "Set contact emails for host. Replaces existing contacts. "
         "If <name> is an alias the cname host is updated."
@@ -691,8 +700,9 @@ def set_contact(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Set contact of {host} to {', '.join(contact)}")
 
 
-@command_registry.register_command(
-    prog="unset_contact",
+@contact.register_command(
+    prog="unset",
+    aliases=["host unset_contact"],
     description=(
         "Remove all contact emails for host. If <name> is an alias the cname host is updated."
     ),
@@ -728,8 +738,9 @@ def unset_contact(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed contact from {host}: {', '.join(updated.removed)}")
 
 
-@command_registry.register_command(
-    prog="add_contact",
+@contact.register_command(
+    prog="add",
+    aliases=["host add_contact"],
     description="Add contact email for host. If <name> is an alias the cname host is updated.",
     short_desc="Add contact.",
     flags=[
@@ -757,8 +768,9 @@ def add_contact(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated contact of {host} to {', '.join(contact)}")
 
 
-@command_registry.register_command(
-    prog="remove_contact",
+@contact.register_command(
+    prog="remove",
+    aliases=["host remove_contact"],
     description="Remove contact email for host. If <name> is an alias the cname host is updated.",
     short_desc="Remove contact.",
     flags=[

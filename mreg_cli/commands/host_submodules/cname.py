@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 
 from mreg_cli.client import get_client
-from mreg_cli.commands.host import registry as command_registry
+from mreg_cli.commands.host import cname
 from mreg_cli.exceptions import (
     EntityAlreadyExists,
     EntityNotFound,
@@ -17,8 +17,9 @@ from mreg_cli.outputmanager import OutputManager
 from mreg_cli.types import Flag
 
 
-@command_registry.register_command(
-    prog="cname_add",
+@cname.register_command(
+    prog="add",
+    aliases=["host cname_add"],
     description=(
         "Add a CNAME record to host. If NAME is an alias "
         "the cname host is used as target for ALIAS."
@@ -66,8 +67,9 @@ def cname_add(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added CNAME {cname.name} for {host.name}.")
 
 
-@command_registry.register_command(
-    prog="cname_remove",
+@cname.register_command(
+    prog="remove",
+    aliases=["host cname_remove"],
     description="Remove CNAME record.",
     short_desc="Remove CNAME.",
     flags=[
@@ -110,8 +112,9 @@ def cname_remove(args: argparse.Namespace) -> None:
     OutputManager().add_line(f"Removed CNAME {cname.name} for {host.name}.")
 
 
-@command_registry.register_command(
-    prog="cname_replace",
+@cname.register_command(
+    prog="replace",
+    aliases=["host cname_replace"],
     description="Move a CNAME record from one host to another.",
     short_desc="Replace a CNAME record.",
     flags=[
@@ -143,8 +146,9 @@ def cname_replace(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Moved CNAME alias {cname}: {old_host.name} -> {host.name}.")
 
 
-@command_registry.register_command(
-    prog="cname_show",
+@cname.register_command(
+    prog="show",
+    aliases=["host cname_show"],
     description=(
         "Show CNAME records for host. If NAME is an alias the cname hosts' aliases are shown."
     ),

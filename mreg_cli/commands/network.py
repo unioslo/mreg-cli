@@ -54,6 +54,44 @@ community = command_registry.group(
 community_host = community.group(
     "host", "Manage hosts in network communities.", "Manage community hosts"
 )
+category = command_registry.group(
+    "category", "Manage network category.", "Manage network category"
+)
+description = command_registry.group(
+    "description", "Manage network description.", "Manage network description"
+)
+dns_delegated = command_registry.group(
+    "dns_delegated", "Manage DNS delegation.", "Manage DNS delegation"
+)
+frozen = command_registry.group("frozen", "Manage network frozen state.", "Manage frozen state")
+location = command_registry.group(
+    "location", "Manage network location.", "Manage network location"
+)
+reserved = command_registry.group(
+    "reserved", "Manage reserved addresses.", "Manage reserved addresses"
+)
+vlan = command_registry.group("vlan", "Manage network VLAN.", "Manage network VLAN")
+max_communities = command_registry.group(
+    "max_communities", "Manage max communities.", "Manage max communities"
+)
+excluded_range = command_registry.group(
+    "excluded_range", "Manage excluded address ranges.", "Manage excluded ranges"
+)
+address = command_registry.group(
+    "address", "Show address usage for a network.", "Show network addresses"
+)
+policy_description = policy.group(
+    "description", "Manage policy description.", "Manage policy description"
+)
+policy_pattern = policy.group(
+    "pattern", "Manage policy community pattern.", "Manage policy community pattern"
+)
+attribute_description = attribute.group(
+    "description", "Manage attribute description.", "Manage attribute description"
+)
+community_description = community.group(
+    "description", "Manage community description.", "Manage community description"
+)
 
 
 class NetworkCommands(BaseCommand):
@@ -174,7 +212,8 @@ def info(args: argparse.Namespace) -> None:
 
 
 @command_registry.register_command(
-    prog="find",
+    prog="list",
+    aliases=["network find"],
     description="Search for networks based on a range of search parameters",
     short_desc="Search for networks",
     flags=[
@@ -308,8 +347,9 @@ def find(args: argparse.Namespace) -> None:
             )
 
 
-@command_registry.register_command(
-    prog="list_unused_addresses",
+@address.register_command(
+    prog="unused",
+    aliases=["network list_unused_addresses"],
     description="Lists all the unused addresses for a network",
     short_desc="Lists unused addresses",
     flags=[
@@ -326,8 +366,9 @@ def list_unused_addresses(args: argparse.Namespace) -> None:
     output_network_unused_addresses(net)
 
 
-@command_registry.register_command(
-    prog="list_used_addresses",
+@address.register_command(
+    prog="used",
+    aliases=["network list_used_addresses"],
     description="Lists all the used addresses for a network",
     short_desc="Lists all the used addresses for a network",
     flags=[
@@ -346,6 +387,7 @@ def list_used_addresses(args: argparse.Namespace) -> None:
 
 @command_registry.register_command(
     prog="remove",
+    aliases=["network delete"],
     description="Remove network",
     short_desc="Remove network",
     flags=[
@@ -371,8 +413,9 @@ def remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed network {args.network}")
 
 
-@command_registry.register_command(
-    prog="add_excluded_range",
+@excluded_range.register_command(
+    prog="add",
+    aliases=["network add_excluded_range"],
     description="Add an excluded range to a network",
     short_desc="Add an excluded range to a network",
     flags=[
@@ -392,8 +435,9 @@ def add_excluded_range(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Added exclude range to {net.network}")
 
 
-@command_registry.register_command(
-    prog="remove_excluded_range",
+@excluded_range.register_command(
+    prog="remove",
+    aliases=["network remove_excluded_range"],
     description="Remove an excluded range to a network",
     short_desc="Remove an excluded range to a network",
     flags=[
@@ -413,8 +457,9 @@ def remove_excluded_range(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed exclude range from {net.network}")
 
 
-@command_registry.register_command(
-    prog="list_excluded_ranges",
+@excluded_range.register_command(
+    prog="list",
+    aliases=["network list_excluded_ranges"],
     description="List excluded ranges for a network",
     short_desc="List excluded ranges for a network",
     flags=[
@@ -431,8 +476,9 @@ def list_excluded_ranges(args: argparse.Namespace) -> None:
     output_network_excluded_ranges(net.excluded_ranges)
 
 
-@command_registry.register_command(
-    prog="set_category",
+@category.register_command(
+    prog="set",
+    aliases=["network set_category"],
     description="Set category tag for network",
     short_desc="Set category tag for network",
     flags=[
@@ -452,8 +498,9 @@ def set_category(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated category tag to {args.category!r} for {net.network}")
 
 
-@command_registry.register_command(
-    prog="set_description",
+@description.register_command(
+    prog="set",
+    aliases=["network set_description"],
     description="Set description for network",
     short_desc="Set description for network",
     flags=[
@@ -472,8 +519,9 @@ def set_description(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated description to {args.description!r} for {net.network}")
 
 
-@command_registry.register_command(
-    prog="set_dns_delegated",
+@dns_delegated.register_command(
+    prog="set",
+    aliases=["network set_dns_delegated"],
     description="Set that DNS-administration is being handled elsewhere.",
     short_desc="Set that DNS-administration is being handled elsewhere.",
     flags=[
@@ -491,8 +539,9 @@ def set_dns_delegated(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Set DNS delegation to 'True' for {net.network}")
 
 
-@command_registry.register_command(
-    prog="set_frozen",
+@frozen.register_command(
+    prog="set",
+    aliases=["network set_frozen"],
     description="Freeze a network.",
     short_desc="Freeze a network.",
     flags=[
@@ -510,8 +559,9 @@ def set_frozen(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated frozen to 'True' for {net.network}")
 
 
-@command_registry.register_command(
-    prog="set_location",
+@location.register_command(
+    prog="set",
+    aliases=["network set_location"],
     description="Set location tag for network",
     short_desc="Set location tag for network",
     flags=[
@@ -531,8 +581,9 @@ def set_location(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated location tag to '{args.location}' for {args.network}")
 
 
-@command_registry.register_command(
-    prog="set_reserved",
+@reserved.register_command(
+    prog="set",
+    aliases=["network set_reserved"],
     description="Set number of reserved hosts.",
     short_desc="Set number of reserved hosts.",
     flags=[
@@ -556,8 +607,9 @@ def set_reserved(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated reserved to '{args.number}' for {net.network}")
 
 
-@command_registry.register_command(
-    prog="set_vlan",  # <network> <vlan>
+@vlan.register_command(
+    prog="set",
+    aliases=["network set_vlan"],
     description="Set VLAN for network",
     short_desc="Set VLAN for network",
     flags=[
@@ -576,8 +628,9 @@ def set_vlan(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated vlan to {args.vlan} for {net.network}")
 
 
-@command_registry.register_command(
-    prog="set_max_communities",  # <network> <max_communities>
+@max_communities.register_command(
+    prog="set",
+    aliases=["network set_max_communities"],
     description="Set the maximum number of communities for the network",
     short_desc="Set max communities for network",
     flags=[
@@ -622,8 +675,9 @@ def set_max_communities(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Set max communities to {max_coms} for {net.network}")
 
 
-@command_registry.register_command(
-    prog="unset_dns_delegated",
+@dns_delegated.register_command(
+    prog="unset",
+    aliases=["network unset_dns_delegated"],
     description="Set that DNS-administration is not being handled elsewhere.",
     short_desc="Set that DNS-administration is not being handled elsewhere.",
     flags=[
@@ -641,8 +695,9 @@ def unset_dns_delegated(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Set DNS delegation to 'False' for {net.network}")
 
 
-@command_registry.register_command(
-    prog="unset_frozen",
+@frozen.register_command(
+    prog="unset",
+    aliases=["network unset_frozen"],
     description="Unfreeze a network.",
     short_desc="Unfreeze a network.",
     flags=[
@@ -660,8 +715,9 @@ def unset_frozen(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Updated frozen to 'False' for {net.network}")
 
 
-@command_registry.register_command(
-    prog="unset_max_communities",  # <network>
+@max_communities.register_command(
+    prog="unset",
+    aliases=["network unset_max_communities"],
     description=(
         "Unset the maximum number of communities for the network. "
         "Resets the the limit to the global maximum."
@@ -913,8 +969,8 @@ def policy_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed network policy from {network}")
 
 
-@policy.register_command(
-    prog="set_description",
+@policy_description.register_command(
+    prog="set",
     aliases=["network policy_set_description"],
     description="Set a description on a network policy",
     short_desc="Set a description on a network policy",
@@ -937,8 +993,8 @@ def policy_set_description(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Set new description for network policy {policy!r}")
 
 
-@policy.register_command(
-    prog="set_pattern",
+@policy_pattern.register_command(
+    prog="set",
     aliases=["network policy_set_pattern"],
     description="Set the global community mapping template pattern for a network policy",
     short_desc="Set community mapping pattern",
@@ -963,8 +1019,8 @@ def policy_set_pattern(args: argparse.Namespace) -> None:
     )
 
 
-@policy.register_command(
-    prog="unset_pattern",
+@policy_pattern.register_command(
+    prog="unset",
     aliases=["network policy_unset_pattern"],
     description=(
         "Unset the global community mapping template pattern for a network policy. "
@@ -1168,8 +1224,8 @@ def policy_attribute_remove(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Removed attribute {attr.name!r} from policy {pol.name!r}")
 
 
-@attribute.register_command(
-    prog="set_description",
+@attribute_description.register_command(
+    prog="set",
     aliases=["network policy_attribute_set_description"],
     description="Set the description of a network policy attribute",
     short_desc="Set network policy attribute description",
@@ -1336,8 +1392,8 @@ def community_rename(args: argparse.Namespace) -> None:
     OutputManager().add_ok(f"Renamed community {oldname!r} to {newname!r}")
 
 
-@community.register_command(
-    prog="set_description",
+@community_description.register_command(
+    prog="set",
     aliases=["network community_set_description"],
     description="Set description for a community",
     short_desc="Set community description",
