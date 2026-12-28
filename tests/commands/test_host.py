@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import datetime
+from argparse import Namespace
 from ipaddress import IPv4Address, IPv6Address
+from unittest.mock import patch
 
 import pytest
 from inline_snapshot import snapshot
@@ -9,12 +11,25 @@ from mreg_api.models import CNAME, MX, NAPTR, SSHFP, PTR_override, Srv
 from mreg_api.models.fields import HostName
 
 from mreg_cli.cli import _top_parser
+from mreg_cli.commands.host_submodules.cname import cname_show
 from mreg_cli.commands.host_submodules.core import (
     Override,
     _host_create_payload,
     get_record_identifier,
 )
 from mreg_cli.exceptions import InputFailure
+from mreg_cli.outputmanager import OutputManager
+
+
+def test_cname_show_without_aliases() -> None:
+    """Report the resolved host name when there are no aliases."""
+    with patch("mreg_cli.commands.host_submodules.cname.get_client") as get_client:
+        host = get_client.return_value.resolve_host.return_value
+        host.name = "server.example.org"
+        host.cnames = []
+        cname_show(Namespace(name="server"))
+
+    assert OutputManager().filtered_output() == ["No CNAMEs found for server.example.org."]
 
 
 def test_override_members_are_strings() -> None:

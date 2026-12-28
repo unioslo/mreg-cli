@@ -162,4 +162,7 @@ def cname_show(args: argparse.Namespace) -> None:
     """
     client = get_client()
     host = client.resolve_host(args.name)
+    if not host.cnames:
+        OutputManager().add_line(f"No CNAMEs found for {host.name}.")
+        return
     output_cnames(host.cnames, host=host)
