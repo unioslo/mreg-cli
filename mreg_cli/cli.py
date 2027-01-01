@@ -227,6 +227,10 @@ class Command(Completer):
         :yields: Completions for the current command.
         """
         cur = document.get_word_before_cursor()
+        # prompt_toolkit treats the trailing hyphen in "foo-" as a word of its own.
+        if cur == "-" and document.get_word_before_cursor(WORD=True) != "-":
+            return
+
         words = document.text.strip().split(" ")
         yield from self.complete(cur, words)
 
