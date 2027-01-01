@@ -6,6 +6,8 @@ import argparse
 from typing import Any
 
 import pytest
+from prompt_toolkit.completion import CompleteEvent
+from prompt_toolkit.document import Document
 
 from mreg_cli.cli import Command
 from mreg_cli.types import Flag
@@ -45,3 +47,22 @@ def test_completer_add_command_flag_falsey_default(default: Any) -> None:
     args = root.parser.parse_args(["test"])
 
     assert args.flag == default
+
+
+@pytest.mark.parametrize(
+    "line,expected",
+    [
+        ("test foo-", []),
+        ("test -comment some-", []),
+        ("test -", [("force", 0), ("comment", 0)]),
+        ("test -fo", [("force", -2)]),
+        ("test -comment foo-bar -", [("force", 0)]),
+    ],
+)
+def test_flag_completions(line: str, expected: list[tuple[str, int]]) -> None:
+    """Only a hyphen at the start of a word should trigger flag completion."""
+    root = build_command([Flag("-force"), Flag("-comment")])
+
+    completions = root.get_completions(Document(line), CompleteEvent())
+
+    assert [(c.text, c.start_position) for c in completions] == expected
